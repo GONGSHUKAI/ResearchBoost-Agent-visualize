@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="742" viewBox="0 0 1000 742" role="img" aria-labelledby="t d">
+<title id="t">Speedup over each project's own baseline</title>
+<desc id="d">Top 5: Motus 9.59×, G-STAR 2.72–6.18×, RAE 5.32×, Wan2.2-VSA 5.28×, SANA-WM 4.85×. All: Embodied AI: Motus 9.59×, RoboTwin 4.38×*, FastWAM 3.46×, OpenWAM 2.54–2.77×, SuperMimic 1.38×; Image generation: G-STAR 2.72–6.18×, RAE 5.32×, DMD2 1.72×, JiT 1.56×; Video generation: Wan2.2-VSA 5.28×, SANA-WM 4.85×, Self-Forcing 2.08×, MiniMax-H3 1.86×; 3D reconstruction: PIDG (module) 4.17×, VGGT 2.19×, 3DGS 1.13×; Computer vision: RF-DETR-Seg 3.16×, CoTracker3 3.07×, nnU-Net 1.42×; MLLM: LLaVA-OneVision-2 2.2–3.0×, MetaQuery 2.62×, LLaVA 2.39×, R3 2.08×, BAGEL 1.82×; AI for Science: ProteinMPNN 2.25×, State 1.68×, Protenix 1.55×, FermiNet 1.25×; LLM: YOCO 2.12×, LLM2Vec 1.60×, NanoChat 1.20×</desc>
+<defs><pattern id="h-llm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2a78d6" fill-opacity=".28"/><rect width="2.6" height="6" fill="#2a78d6"/></pattern><pattern id="h-mllm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#1baf7a" fill-opacity=".28"/><rect width="2.6" height="6" fill="#1baf7a"/></pattern><pattern id="h-img" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eb6834" fill-opacity=".28"/><rect width="2.6" height="6" fill="#eb6834"/></pattern><pattern id="h-vid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eda100" fill-opacity=".28"/><rect width="2.6" height="6" fill="#eda100"/></pattern><pattern id="h-emb" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#6250d6" fill-opacity=".28"/><rect width="2.6" height="6" fill="#6250d6"/></pattern><pattern id="h-sci" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e87ba4" fill-opacity=".28"/><rect width="2.6" height="6" fill="#e87ba4"/></pattern><pattern id="h-cv" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#087f86" fill-opacity=".28"/><rect width="2.6" height="6" fill="#087f86"/></pattern><pattern id="h-3d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#333333" fill-opacity=".28"/><rect width="2.6" height="6" fill="#333333"/></pattern><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.title{font-size:26px;font-weight:700;fill:#241B1C}.sub{font-size:15px;fill:#867678}.col{font-size:12.5px;font-weight:600;fill:#867678;letter-spacing:.04em}.name{font-size:15.5px;font-weight:600;fill:#241B1C}.dom{font-size:13px;fill:#867678}.val{font-size:15.5px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.leg{font-size:13px;fill:#4E4244}.tick{font-size:12px;fill:#867678;font-variant-numeric:tabular-nums}.foot{font-size:12.5px;fill:#867678}.kpi{font-size:34px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.kpil{font-size:13.5px;fill:#867678}.lab{font-size:14px;fill:#241B1C}.labb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.row{font-size:14px;fill:#4E4244}.rowb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}</style></defs>
+<rect x="0.5" y="0.5" width="999" height="741" rx="16" fill="#FFFFFF" stroke="#EEE4E4"/>
+<text x="36" y="56" class="title">Speedup over each project's own baseline</text>
+<text x="36" y="84" class="sub">31 projects · 8 research domains · top 5 drawn, every project listed below</text>
+<text x="36" y="124" class="col">TOP 5</text>
+<line x1="330.0" y1="136" x2="330.0" y2="330" stroke="#F1EAEA"/>
+<text x="330.0" y="348" class="tick" text-anchor="middle">0×</text>
+<line x1="430.8" y1="136" x2="430.8" y2="330" stroke="#F1EAEA"/>
+<text x="430.8" y="348" class="tick" text-anchor="middle">2×</text>
+<line x1="531.6" y1="136" x2="531.6" y2="330" stroke="#F1EAEA"/>
+<text x="531.6" y="348" class="tick" text-anchor="middle">4×</text>
+<line x1="632.4" y1="136" x2="632.4" y2="330" stroke="#F1EAEA"/>
+<text x="632.4" y="348" class="tick" text-anchor="middle">6×</text>
+<line x1="733.2" y1="136" x2="733.2" y2="330" stroke="#F1EAEA"/>
+<text x="733.2" y="348" class="tick" text-anchor="middle">8×</text>
+<line x1="834.0" y1="136" x2="834.0" y2="330" stroke="#F1EAEA"/>
+<text x="834.0" y="348" class="tick" text-anchor="middle">10×</text>
+<text x="44" y="164.0" class="dom" text-anchor="middle">1</text>
+<circle cx="75.0" cy="159.0" r="6.0" fill="#6250d6" stroke="#FFFFFF" stroke-width="2"/>
+<text x="88" y="164.0"><tspan class="name">Motus</tspan><tspan class="dom" dx="8">Embodied AI</tspan></text>
+<path d="M330.0 151.0H809.3Q813.3 151.0 813.3 155.0V163.0Q813.3 167.0 809.3 167.0H330.0Z" fill="#6250d6"/>
+<text x="964" y="164.0" class="val" text-anchor="end">9.59×</text>
+<text x="44" y="202.0" class="dom" text-anchor="middle">2</text>
+<circle cx="75.0" cy="197.0" r="6.0" fill="#eb6834" stroke="#FFFFFF" stroke-width="2"/>
+<text x="88" y="202.0"><tspan class="name">G-STAR</tspan><tspan class="dom" dx="8">Image generation</tspan></text>
+<path d="M330.0 189.0H637.5Q641.5 189.0 641.5 193.0V201.0Q641.5 205.0 637.5 205.0H330.0Z" fill="#eb6834" fill-opacity=".35"/>
+<path d="M330.0 189.0H467.1Q467.1 189.0 467.1 189.0V205.0Q467.1 205.0 467.1 205.0H330.0Z" fill="#eb6834"/>
+<text x="964" y="202.0" class="val" text-anchor="end">2.72–6.18×</text>
+<text x="44" y="240.0" class="dom" text-anchor="middle">3</text>
+<circle cx="75.0" cy="235.0" r="6.0" fill="#eb6834" stroke="#FFFFFF" stroke-width="2"/>
+<text x="88" y="240.0"><tspan class="name">RAE</tspan><tspan class="dom" dx="8">Image generation</tspan></text>
+<path d="M330.0 227.0H594.1Q598.1 227.0 598.1 231.0V239.0Q598.1 243.0 594.1 243.0H330.0Z" fill="#eb6834"/>
+<text x="964" y="240.0" class="val" text-anchor="end">5.32×</text>
+<text x="44" y="278.0" class="dom" text-anchor="middle">4</text>
+<circle cx="75.0" cy="273.0" r="4.8" fill="#FFFFFF" stroke="#eda100" stroke-width="2.4"/>
+<text x="88" y="278.0"><tspan class="name">Wan2.2-VSA</tspan><tspan class="dom" dx="8">Video generation</tspan></text>
+<path d="M330.0 265.0H592.2Q596.2 265.0 596.2 269.0V277.0Q596.2 281.0 592.2 281.0H330.0Z" fill="#eda100"/>
+<text x="964" y="278.0" class="val" text-anchor="end">5.28×</text>
+<text x="44" y="316.0" class="dom" text-anchor="middle">5</text>
+<circle cx="75.0" cy="311.0" r="4.8" fill="#FFFFFF" stroke="#eda100" stroke-width="2.4"/>
+<text x="88" y="316.0"><tspan class="name">SANA-WM</tspan><tspan class="dom" dx="8">Video generation</tspan></text>
+<path d="M330.0 303.0H570.7Q574.7 303.0 574.7 307.0V315.0Q574.7 319.0 570.7 319.0H330.0Z" fill="#eda100"/>
+<text x="964" y="316.0" class="val" text-anchor="end">4.85×</text>
+<text x="36" y="386" class="col">ALL 31 PROJECTS BY DOMAIN</text>
+<text x="964" y="386" class="leg" text-anchor="end">○ community case</text>
+<rect x="36" y="415" width="12" height="12" rx="3" fill="#6250d6"/>
+<text x="56" y="426" class="rowb">Embodied AI</text>
+<text x="226" y="426" class="row" xml:space="preserve"><tspan>Motus </tspan><tspan class="rowb">9.59×</tspan><tspan dx="22">RoboTwin </tspan><tspan class="rowb">4.38×*</tspan><tspan dx="22">FastWAM </tspan><tspan class="rowb">3.46×</tspan><tspan dx="22">○ OpenWAM </tspan><tspan class="rowb">2.54–2.77×</tspan><tspan dx="22">○ SuperMimic </tspan><tspan class="rowb">1.38×</tspan></text>
+<line x1="36" y1="431" x2="964" y2="431" stroke="#F1EAEA"/>
+<rect x="36" y="451" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="56" y="462" class="rowb">Image generation</text>
+<text x="226" y="462" class="row" xml:space="preserve"><tspan>G-STAR </tspan><tspan class="rowb">2.72–6.18×</tspan><tspan dx="22">RAE </tspan><tspan class="rowb">5.32×</tspan><tspan dx="22">DMD2 </tspan><tspan class="rowb">1.72×</tspan><tspan dx="22">JiT </tspan><tspan class="rowb">1.56×</tspan></text>
+<line x1="36" y1="467" x2="964" y2="467" stroke="#F1EAEA"/>
+<rect x="36" y="487" width="12" height="12" rx="3" fill="#eda100"/>
+<text x="56" y="498" class="rowb">Video generation</text>
+<text x="226" y="498" class="row" xml:space="preserve"><tspan>○ Wan2.2-VSA </tspan><tspan class="rowb">5.28×</tspan><tspan dx="22">○ SANA-WM </tspan><tspan class="rowb">4.85×</tspan><tspan dx="22">Self-Forcing </tspan><tspan class="rowb">2.08×</tspan><tspan dx="22">○ MiniMax-H3 </tspan><tspan class="rowb">1.86×</tspan></text>
+<line x1="36" y1="503" x2="964" y2="503" stroke="#F1EAEA"/>
+<rect x="36" y="523" width="12" height="12" rx="3" fill="#333333"/>
+<text x="56" y="534" class="rowb">3D reconstruction</text>
+<text x="226" y="534" class="row" xml:space="preserve"><tspan>○ PIDG (module) </tspan><tspan class="rowb">4.17×</tspan><tspan dx="22">○ VGGT </tspan><tspan class="rowb">2.19×</tspan><tspan dx="22">○ 3DGS </tspan><tspan class="rowb">1.13×</tspan></text>
+<line x1="36" y1="539" x2="964" y2="539" stroke="#F1EAEA"/>
+<rect x="36" y="559" width="12" height="12" rx="3" fill="#087f86"/>
+<text x="56" y="570" class="rowb">Computer vision</text>
+<text x="226" y="570" class="row" xml:space="preserve"><tspan>○ RF-DETR-Seg </tspan><tspan class="rowb">3.16×</tspan><tspan dx="22">○ CoTracker3 </tspan><tspan class="rowb">3.07×</tspan><tspan dx="22">○ nnU-Net </tspan><tspan class="rowb">1.42×</tspan></text>
+<line x1="36" y1="575" x2="964" y2="575" stroke="#F1EAEA"/>
+<rect x="36" y="595" width="12" height="12" rx="3" fill="#1baf7a"/>
+<text x="56" y="606" class="rowb">MLLM</text>
+<text x="226" y="606" class="row" xml:space="preserve"><tspan>○ LLaVA-OneVision-2 </tspan><tspan class="rowb">2.2–3.0×</tspan><tspan dx="22">○ MetaQuery </tspan><tspan class="rowb">2.62×</tspan><tspan dx="22">LLaVA </tspan><tspan class="rowb">2.39×</tspan><tspan dx="22">R3 </tspan><tspan class="rowb">2.08×</tspan><tspan dx="22">BAGEL </tspan><tspan class="rowb">1.82×</tspan></text>
+<line x1="36" y1="611" x2="964" y2="611" stroke="#F1EAEA"/>
+<rect x="36" y="631" width="12" height="12" rx="3" fill="#e87ba4"/>
+<text x="56" y="642" class="rowb">AI for Science</text>
+<text x="226" y="642" class="row" xml:space="preserve"><tspan>○ ProteinMPNN </tspan><tspan class="rowb">2.25×</tspan><tspan dx="22">○ State </tspan><tspan class="rowb">1.68×</tspan><tspan dx="22">○ Protenix </tspan><tspan class="rowb">1.55×</tspan><tspan dx="22">○ FermiNet </tspan><tspan class="rowb">1.25×</tspan></text>
+<line x1="36" y1="647" x2="964" y2="647" stroke="#F1EAEA"/>
+<rect x="36" y="667" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="56" y="678" class="rowb">LLM</text>
+<text x="226" y="678" class="row" xml:space="preserve"><tspan>YOCO </tspan><tspan class="rowb">2.12×</tspan><tspan dx="22">○ LLM2Vec </tspan><tspan class="rowb">1.60×</tspan><tspan dx="22">○ NanoChat </tspan><tspan class="rowb">1.20×</tspan></text>
+<text x="36" y="720" class="foot">* extrapolated estimate · lighter bar end: the high reported configuration · details in docs/results</text>
+</svg>

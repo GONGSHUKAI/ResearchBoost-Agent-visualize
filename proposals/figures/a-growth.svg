@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="823" viewBox="0 0 1000 823" role="img" aria-labelledby="t d">
+<title id="t">31 projects and counting</title>
+<desc id="d">Cumulative projects since Oct 19: 31 as of Dec 2 (19 community, 12 core team); domains by first case: MLLM Oct 19, Image generation Oct 19, Video generation Oct 19, LLM Oct 26, Embodied AI Oct 26, AI for Science Nov 1, 3D reconstruction Nov 7, Computer vision Nov 30; platforms: NVIDIA GPU Oct 19, Moore Threads GPU Nov 24, Huawei Ascend NPU Nov 30</desc>
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.title{font-size:26px;font-weight:700;fill:#241B1C}.sub{font-size:15px;fill:#867678}.col{font-size:12.5px;font-weight:600;fill:#867678;letter-spacing:.04em}.name{font-size:15.5px;font-weight:600;fill:#241B1C}.dom{font-size:13px;fill:#867678}.val{font-size:15.5px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.leg{font-size:13px;fill:#4E4244}.tick{font-size:12px;fill:#867678;font-variant-numeric:tabular-nums}.foot{font-size:12.5px;fill:#867678}.kpi{font-size:34px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.kpil{font-size:13.5px;fill:#867678}.lab{font-size:14px;fill:#241B1C}.labb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.row{font-size:14px;fill:#4E4244}.rowb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}</style></defs>
+<rect x="0.5" y="0.5" width="999" height="822" rx="16" fill="#FFFFFF" stroke="#EEE4E4"/>
+<text x="36" y="56" class="title">31 projects and counting</text>
+<text x="36" y="84" class="sub">Cases listed in ResearchBoost-Agent since the open-source release · as of Dec 2, 2026</text>
+<text x="36.0" y="150" class="kpi">31</text>
+<text x="36.0" y="172" class="kpil">projects</text>
+<line x1="207.6" y1="120" x2="207.6" y2="170" stroke="#EEE4E4"/>
+<text x="221.6" y="150" class="kpi">8</text>
+<text x="221.6" y="172" class="kpil">research domains</text>
+<line x1="393.2" y1="120" x2="393.2" y2="170" stroke="#EEE4E4"/>
+<text x="407.2" y="150" class="kpi">19</text>
+<text x="407.2" y="172" class="kpil">community cases</text>
+<line x1="578.8" y1="120" x2="578.8" y2="170" stroke="#EEE4E4"/>
+<text x="592.8" y="150" class="kpi">13</text>
+<text x="592.8" y="172" class="kpil">contributors</text>
+<line x1="764.4" y1="120" x2="764.4" y2="170" stroke="#EEE4E4"/>
+<text x="778.4" y="150" class="kpi">3</text>
+<text x="778.4" y="172" class="kpil">hardware platforms</text>
+<line x1="76" y1="446.0" x2="788" y2="446.0" stroke="#F1EAEA"/>
+<text x="66" y="450.0" class="tick" text-anchor="end">0</text>
+<line x1="76" y1="393.5" x2="788" y2="393.5" stroke="#F1EAEA"/>
+<text x="66" y="397.5" class="tick" text-anchor="end">10</text>
+<line x1="76" y1="341.0" x2="788" y2="341.0" stroke="#F1EAEA"/>
+<text x="66" y="345.0" class="tick" text-anchor="end">20</text>
+<line x1="76" y1="288.5" x2="788" y2="288.5" stroke="#F1EAEA"/>
+<text x="66" y="292.5" class="tick" text-anchor="end">30</text>
+<line x1="76" y1="236.0" x2="788" y2="236.0" stroke="#F1EAEA"/>
+<text x="66" y="240.0" class="tick" text-anchor="end">40</text>
+<text x="76" y="220" class="tick">projects</text>
+<path d="M76.0 446.0 L76.0 425.0 L91.5 425.0 L91.5 425.0 L107.0 425.0 L107.0 425.0 L122.4 425.0 L122.4 425.0 L137.9 425.0 L137.9 425.0 L153.4 425.0 L153.4 425.0 L168.9 425.0 L168.9 425.0 L184.3 425.0 L184.3 383.0 L199.8 383.0 L199.8 383.0 L215.3 383.0 L215.3 383.0 L230.8 383.0 L230.8 377.8 L246.3 377.8 L246.3 372.5 L261.7 372.5 L261.7 372.5 L277.2 372.5 L277.2 367.2 L292.7 367.2 L292.7 367.2 L308.2 367.2 L308.2 367.2 L323.7 367.2 L323.7 367.2 L339.1 367.2 L339.1 362.0 L354.6 362.0 L354.6 356.8 L370.1 356.8 L370.1 341.0 L385.6 341.0 L385.6 341.0 L401.0 341.0 L401.0 335.8 L416.5 335.8 L416.5 335.8 L432.0 335.8 L432.0 335.8 L447.5 335.8 L447.5 335.8 L463.0 335.8 L463.0 335.8 L478.4 335.8 L478.4 335.8 L493.9 335.8 L493.9 335.8 L509.4 335.8 L509.4 335.8 L524.9 335.8 L524.9 335.8 L540.3 335.8 L540.3 335.8 L555.8 335.8 L555.8 335.8 L571.3 335.8 L571.3 335.8 L586.8 335.8 L586.8 335.8 L602.3 335.8 L602.3 335.8 L617.7 335.8 L617.7 335.8 L633.2 335.8 L633.2 320.0 L648.7 320.0 L648.7 309.5 L664.2 309.5 L664.2 304.2 L679.7 304.2 L679.7 304.2 L695.1 304.2 L695.1 304.2 L710.6 304.2 L710.6 299.0 L726.1 299.0 L726.1 288.5 L741.6 288.5 L741.6 288.5 L757.0 288.5 L757.0 283.2 L772.5 283.2 L772.5 283.2 L788.0 283.2 L788.0 283.2 L788.0 283.2 L788.0 446.0Z" fill="#8C0000"/>
+<path d="M76.0 446.0 L76.0 425.0 L91.5 425.0 L91.5 425.0 L107.0 425.0 L107.0 425.0 L122.4 425.0 L122.4 425.0 L137.9 425.0 L137.9 425.0 L153.4 425.0 L153.4 425.0 L168.9 425.0 L168.9 425.0 L184.3 425.0 L184.3 388.2 L199.8 388.2 L199.8 388.2 L215.3 388.2 L215.3 388.2 L230.8 388.2 L230.8 388.2 L246.3 388.2 L246.3 388.2 L261.7 388.2 L261.7 388.2 L277.2 388.2 L277.2 388.2 L292.7 388.2 L292.7 388.2 L308.2 388.2 L308.2 388.2 L323.7 388.2 L323.7 388.2 L339.1 388.2 L339.1 388.2 L354.6 388.2 L354.6 388.2 L370.1 388.2 L370.1 388.2 L385.6 388.2 L385.6 388.2 L401.0 388.2 L401.0 388.2 L416.5 388.2 L416.5 388.2 L432.0 388.2 L432.0 388.2 L447.5 388.2 L447.5 388.2 L463.0 388.2 L463.0 388.2 L478.4 388.2 L478.4 388.2 L493.9 388.2 L493.9 388.2 L509.4 388.2 L509.4 388.2 L524.9 388.2 L524.9 388.2 L540.3 388.2 L540.3 388.2 L555.8 388.2 L555.8 388.2 L571.3 388.2 L571.3 388.2 L586.8 388.2 L586.8 388.2 L602.3 388.2 L602.3 388.2 L617.7 388.2 L617.7 388.2 L633.2 388.2 L633.2 388.2 L648.7 388.2 L648.7 383.0 L664.2 383.0 L664.2 383.0 L679.7 383.0 L679.7 383.0 L695.1 383.0 L695.1 383.0 L710.6 383.0 L710.6 383.0 L726.1 383.0 L726.1 383.0 L741.6 383.0 L741.6 383.0 L757.0 383.0 L757.0 383.0 L772.5 383.0 L772.5 383.0 L788.0 383.0 L788.0 383.0 L788.0 383.0 L788.0 446.0Z" fill="#D9CFCF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<line x1="76" y1="446" x2="788" y2="446" stroke="#867678" stroke-width="1"/>
+<text x="802" y="331.1" class="labb">19</text>
+<text x="825.9" y="331.1" class="lab">community</text>
+<text x="802" y="418.5" class="labb">12</text>
+<text x="825.9" y="418.5" class="lab">core team</text>
+<line x1="76.0" y1="446" x2="76.0" y2="451" stroke="#867678"/>
+<text x="76.0" y="467" class="tick" text-anchor="middle">Oct 19</text>
+<line x1="277.2" y1="446" x2="277.2" y2="451" stroke="#867678"/>
+<text x="277.2" y="467" class="tick" text-anchor="middle">Nov 1</text>
+<line x1="493.9" y1="446" x2="493.9" y2="451" stroke="#867678"/>
+<text x="493.9" y="467" class="tick" text-anchor="middle">Nov 15</text>
+<line x1="741.6" y1="446" x2="741.6" y2="451" stroke="#867678"/>
+<text x="741.6" y="467" class="tick" text-anchor="middle">Dec 1</text>
+<text x="36" y="514" class="col">DOMAINS COVERED</text>
+<line x1="76" y1="537.5" x2="788" y2="537.5" stroke="#F1EAEA"/>
+<path d="M76.0 533.5H784.0Q788.0 533.5 788.0 537.5V537.5Q788.0 541.5 784.0 541.5H76.0Z" fill="#1baf7a"/>
+<circle cx="76.0" cy="537.5" r="5" fill="#1baf7a" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="542.0" class="row">MLLM</text>
+<line x1="76" y1="556.5" x2="788" y2="556.5" stroke="#F1EAEA"/>
+<path d="M76.0 552.5H784.0Q788.0 552.5 788.0 556.5V556.5Q788.0 560.5 784.0 560.5H76.0Z" fill="#eb6834"/>
+<circle cx="76.0" cy="556.5" r="5" fill="#eb6834" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="561.0" class="row">Image generation</text>
+<line x1="76" y1="575.5" x2="788" y2="575.5" stroke="#F1EAEA"/>
+<path d="M76.0 571.5H784.0Q788.0 571.5 788.0 575.5V575.5Q788.0 579.5 784.0 579.5H76.0Z" fill="#eda100"/>
+<circle cx="76.0" cy="575.5" r="5" fill="#eda100" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="580.0" class="row">Video generation</text>
+<line x1="76" y1="594.5" x2="788" y2="594.5" stroke="#F1EAEA"/>
+<path d="M184.3 590.5H784.0Q788.0 590.5 788.0 594.5V594.5Q788.0 598.5 784.0 598.5H184.3Z" fill="#2a78d6"/>
+<circle cx="184.3" cy="594.5" r="5" fill="#2a78d6" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="599.0" class="row">LLM</text>
+<line x1="76" y1="613.5" x2="788" y2="613.5" stroke="#F1EAEA"/>
+<path d="M184.3 609.5H784.0Q788.0 609.5 788.0 613.5V613.5Q788.0 617.5 784.0 617.5H184.3Z" fill="#6250d6"/>
+<circle cx="184.3" cy="613.5" r="5" fill="#6250d6" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="618.0" class="row">Embodied AI</text>
+<line x1="76" y1="632.5" x2="788" y2="632.5" stroke="#F1EAEA"/>
+<path d="M277.2 628.5H784.0Q788.0 628.5 788.0 632.5V632.5Q788.0 636.5 784.0 636.5H277.2Z" fill="#e87ba4"/>
+<circle cx="277.2" cy="632.5" r="5" fill="#e87ba4" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="637.0" class="row">AI for Science</text>
+<line x1="76" y1="651.5" x2="788" y2="651.5" stroke="#F1EAEA"/>
+<path d="M370.1 647.5H784.0Q788.0 647.5 788.0 651.5V651.5Q788.0 655.5 784.0 655.5H370.1Z" fill="#333333"/>
+<circle cx="370.1" cy="651.5" r="5" fill="#333333" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="656.0" class="row">3D reconstruction</text>
+<line x1="76" y1="670.5" x2="788" y2="670.5" stroke="#F1EAEA"/>
+<path d="M726.1 666.5H784.0Q788.0 666.5 788.0 670.5V670.5Q788.0 674.5 784.0 674.5H726.1Z" fill="#087f86"/>
+<circle cx="726.1" cy="670.5" r="5" fill="#087f86" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="675.0" class="row">Computer vision</text>
+<text x="36" y="706" class="col">HARDWARE PLATFORMS</text>
+<line x1="76" y1="729.5" x2="788" y2="729.5" stroke="#F1EAEA"/>
+<path d="M76.0 725.5H784.0Q788.0 725.5 788.0 729.5V729.5Q788.0 733.5 784.0 733.5H76.0Z" fill="#4E4244"/>
+<circle cx="76.0" cy="729.5" r="5" fill="#4E4244" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="734.0" class="row">NVIDIA GPU</text>
+<line x1="76" y1="748.5" x2="788" y2="748.5" stroke="#F1EAEA"/>
+<path d="M633.2 744.5H784.0Q788.0 744.5 788.0 748.5V748.5Q788.0 752.5 784.0 752.5H633.2Z" fill="#4E4244"/>
+<circle cx="633.2" cy="748.5" r="5" fill="#4E4244" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="753.0" class="row">Moore Threads GPU</text>
+<line x1="76" y1="767.5" x2="788" y2="767.5" stroke="#F1EAEA"/>
+<path d="M726.1 763.5H784.0Q788.0 763.5 788.0 767.5V767.5Q788.0 771.5 784.0 771.5H726.1Z" fill="#4E4244"/>
+<circle cx="726.1" cy="767.5" r="5" fill="#4E4244" stroke="#FFFFFF" stroke-width="2"/>
+<text x="802" y="772.0" class="row">Huawei Ascend NPU</text>
+<text x="36" y="803" class="foot">Each bar starts at the first case in that domain or on that platform. Ascend case: ascend branch.</text>
+</svg>
