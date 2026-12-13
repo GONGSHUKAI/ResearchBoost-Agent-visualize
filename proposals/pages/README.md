@@ -1,4 +1,4 @@
-> **方案 D · Top 5 + 全部名单** · README 效果预览：只换了 [Results](#results) 的第一张图，其余与 main 相同 · [← 全部方案](../../README.md)
+> **方案甲 · 自动翻页** · README 效果预览：只改了 [Results](#results) 开头的图，其余与 main 相同 · [← 方案总览](../../README.md)
 
 <div align="center">
 
@@ -75,7 +75,16 @@
 
 ## Results
 
-<a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/d-top5.svg" alt="Top 5 speedups drawn as bars, every project listed by domain with its speedup" width="100%"></a>
+<a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/growth.svg" alt="31 projects, 8 research domains and 3 hardware platforms since the Oct 19 release, stacked by domain" width="100%"></a>
+
+<a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/leaderboard-pages.svg" alt="Ranked speedups of all 31 projects, ten at a time, paging automatically" width="100%"></a>
+
+<details>
+<summary>All 31 projects in one list</summary>
+
+<img src="../../docs/figures/results-overview.svg" alt="All 31 projects ranked by speedup over their own baselines, from 9.59× (Motus) to 1.13× (3DGS), with how each was validated" width="100%">
+
+</details>
 
 <img src="../../docs/figures/results-time.svg" alt="Baseline vs optimized time for six projects, such as Motus fine-tuning from 7.47 s to 0.78 s per iteration and the RoboTwin benchmark from 73.5 h to 16.8 h" width="100%">
 
