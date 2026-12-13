@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="586" viewBox="0 0 1000 586" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-labelledby="t d">
 <title id="t">31 projects, 8 research domains, 3 hardware platforms</title>
 <desc id="d">31 projects as of Dec 2, stacked by domain: MLLM 5 (first Oct 19), Image generation 4 (first Oct 19), LLM 3 (first Oct 26), Video generation 4 (first Oct 19), Embodied AI 5 (first Oct 26), AI for Science 4 (first Nov 1), 3D reconstruction 3 (first Nov 7), Computer vision 3 (first Nov 30). Hardware platforms: NVIDIA GPU from Oct 19, Moore Threads GPU from Nov 24, Huawei Ascend NPU from Nov 30</desc>
 <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.title{font-size:26px;font-weight:700;fill:#241B1C}.sub{font-size:15px;fill:#867678}.col{font-size:12.5px;font-weight:600;fill:#867678;letter-spacing:.04em}.name{font-size:15.5px;font-weight:600;fill:#241B1C}.dom{font-size:13px;fill:#867678}.val{font-size:15.5px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.leg{font-size:13px;fill:#4E4244}.tick{font-size:12px;fill:#867678;font-variant-numeric:tabular-nums}.foot{font-size:12.5px;fill:#867678}.kpi{font-size:34px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.kpil{font-size:13.5px;fill:#867678}.lab{font-size:14px;fill:#241B1C}.labb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.row{font-size:14px;fill:#4E4244}.rowb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}</style></defs>
-<rect x="0.5" y="0.5" width="999" height="585" rx="16" fill="#FFFFFF" stroke="#EEE4E4"/>
+<rect x="0.5" y="0.5" width="999" height="549" rx="16" fill="#FFFFFF" stroke="#EEE4E4"/>
 <text x="36" y="56" class="title">31 projects · 8 research domains · 3 hardware platforms</text>
 <text x="36" y="84" class="sub">Growth since the open-source release on Oct 19 · as of Dec 2, 2026</text>
 <rect x="36" y="110" width="14" height="14" rx="2" fill="#4E4244"/>
@@ -66,5 +66,4 @@
 <text x="489.0" y="515" class="tick" text-anchor="middle">Nov 15</text>
 <line x1="740.8" y1="494" x2="740.8" y2="499" stroke="#867678"/>
 <text x="740.8" y="515" class="tick" text-anchor="middle">Dec 1</text>
-<text x="36" y="564" class="foot">A project counts from the day it was listed in the README. Huawei Ascend: on the ascend branch, not among the 31 projects.</text>
 </svg>

@@ -1,8 +1,8 @@
 """Draw the candidate replacements for docs/figures/results-overview.svg (README › Results).
 
 growth.svg: projects, domains and hardware platforms over time, in one chart.
-leaderboard-pages.svg / leaderboard-top10.svg: the ranked list in a fixed 10-row window
-(paging by itself, or the top 10 with the full list behind a <details>).
+domains.svg: one card per domain with the same number of rows (its top K projects), so the cards line up;
+the full ranked list stays in docs/figures/results-overview.svg behind a <details>.
 Project data comes from docs/figures/make_results_overview.py (PROJECTS, DOMAINS, COMMUNITY);
 this file adds only the date each project entered the README and the hardware platforms.
 
@@ -112,7 +112,7 @@ def growth():
     doms = [k for k in STACK if k in DOMS_USED] + [k for k in DOMS_USED if k not in STACK]
     first = {k: min(ADDED[p[0]] for p in PROJECTS if p[1] == k) for k in doms}
     cnt = {k: [sum(1 for p in PROJECTS if p[1] == k and ADDED[p[0]] <= d) for d in days] for k in doms}
-    H = CB + 92
+    H = CB + 56
     o = []
     a = o.append
     a(f'<text x="{PAD}" y="56" class="title">{N} projects · {len(doms)} research domains · {len(PLATFORMS)} hardware platforms</text>')
@@ -189,137 +189,75 @@ def growth():
     for d in ticks:
         a(f'<line x1="{sx(d):.1f}" y1="{CB}" x2="{sx(d):.1f}" y2="{CB + 5}" stroke="{MUTED}"/>')
         a(f'<text x="{sx(d):.1f}" y="{CB + 21}" class="tick" text-anchor="middle">{d:%b %-d}</text>')
-    a(f'<text x="{PAD}" y="{H - 22}" class="foot">A project counts from the day it was listed in the README. Huawei Ascend: on the ascend branch, not among the {N} projects.</text>')
     desc = (f"{N} projects as of {max(ADDED.values()):%b %-d}, stacked by domain: "
             + ", ".join(f"{DOMAINS[k][1]} {total[k]} (first {first[k]:%b %-d})" for k in doms)
             + ". Hardware platforms: " + ", ".join(f"{lab} from {d:%b %-d}" for lab, d in PLATFORMS))
     return svg(H, f"{N} projects, {len(doms)} research domains, {len(PLATFORMS)} hardware platforms", desc, o)
 
 
-# ───────────────────────────── leaderboard in a fixed 10-row window ─────────────────────────────
-def leaderboard(animated, WIN=10, HOLD=4.5, MOVE=0.8):
-    t = ns["TEXT"]["en"]
-    n = N
-    PAD, TOP, ROW_H, BAR_H = 36, 172, 32, 14
-    X_RANK, X_NAME, X0, PLOT_W, X_VAL, X_CHIP = PAD + 14, PAD + 46, 290, 390, 776, 808
-    sx = lambda v: X0 + v / 10.0 * PLOT_W
-    tw = lambda label: sum(13.5 if ord(ch) > 0x2E80 else 7.1 for ch in label)
-    legend, x, legend_y = [], PAD, 106
-    for color, en, _zh in DOMAINS.values():
-        width = 18 + tw(en) + 24
-        if x > PAD and x + width > W - PAD:
-            x, legend_y = PAD, legend_y + 24
-        legend.append((x, legend_y, color, en))
-        x += width
-    if x + 30 + tw(t["community"]) > W - PAD:
-        x, legend_y = PAD, legend_y + 24
-    cx_, cy_ = x, legend_y
-    TOP += legend_y - 106
-    bottom = TOP + WIN * ROW_H
-    H = bottom + 96
-    # pages evenly spaced from the top to the bottom of the list (they overlap by a few rows)
-    P0 = math.ceil(n / WIN)
-    offs = sorted({round(i * (n - WIN) / (P0 - 1)) for i in range(P0)}) if P0 > 1 else [0]
-    P = len(offs)
-    T = P * (HOLD + MOVE)
-    defs = "".join(hatch(f"h-{k}", c) for k, (c, *_r) in DOMAINS.items())
-    defs += f'<clipPath id="win"><rect x="0" y="{TOP}" width="{W}" height="{WIN * ROW_H}"/></clipPath>'
-    css = ""
-    if animated:
-        # one keyframe list moves the rows; one per page switches the page label and its dot
-        kf = []
-        for j, off in enumerate(offs):
-            t0 = j * (HOLD + MOVE) / T * 100
-            t1 = (j * (HOLD + MOVE) + HOLD) / T * 100
-            kf.append(f"{t0:.2f}%,{t1:.2f}%{{transform:translateY({-off * ROW_H}px)}}")
-        kf.append(f"100%{{transform:translateY(0px)}}")
-        css += "@keyframes pg{" + "".join(kf) + "}"
-        css += f".pages{{animation:pg {T:.1f}s ease-in-out infinite}}"
-        for j in range(P):
-            t0 = j * (HOLD + MOVE) / T * 100
-            t1 = (j * (HOLD + MOVE) + HOLD + MOVE / 2) / T * 100
-            t0b = max(t0 - MOVE / 2 / T * 100, 0)
-            if j == 0:
-                css += f"@keyframes p{j}{{0%,{t1:.2f}%{{opacity:1}}{t1 + .01:.2f}%,{100 - MOVE / 2 / T * 100:.2f}%{{opacity:0}}{100 - MOVE / 2 / T * 100 + .01:.2f}%,100%{{opacity:1}}}}"
-            else:
-                css += f"@keyframes p{j}{{0%,{t0b:.2f}%{{opacity:0}}{t0b + .01:.2f}%,{t1:.2f}%{{opacity:1}}{t1 + .01:.2f}%,100%{{opacity:0}}}}"
-            css += f".p{j}{{animation:p{j} {T:.1f}s step-end infinite}}"
-        css += "@media (prefers-reduced-motion:reduce){.pages,.pg{animation:none}}"
-        defs += f"<style>{css}</style>"
-    desc = "; ".join(f"{i + 1}. {p[0]} ({DOMAINS[p[1]][1]}) {p[3]}{' est.' if p[4] else ''}, {t['valid'][p[5]]}"
-                     f"{', community case' if p[0] in COMMUNITY else ''}" for i, p in enumerate(PROJECTS))
+# ───────────────────────────── one card per domain, K rows each ─────────────────────────────
+VALID = {"bitwise": "Bitwise", "stat": "Statistical", "task": "Task metric", "explore": "Exploratory", "manual": "Manual review"}
+CHIP = {"bitwise": ("#FBEAEA", "#E7C2C2", ACCENT), "stat": ("#F3F0F0", "#E4DCDC", INK2),
+        "task": ("#EEF4FA", "#D3E2F0", "#2F5F8A"), "explore": ("#FFFFFF", "#D9CFCF", MUTED),
+        "manual": ("#F8F1EA", "#E6D5C3", "#7A5634")}
+
+
+def domain_grid(K=3, COLS=2):
+    PAD, GAP = 36, 12
+    CW = (W - 2 * PAD - (COLS - 1) * GAP) / COLS
+    HEAD, RH = 40, 29
+    CH = HEAD + K * RH + 9
+    doms = sorted(DOMS_USED, key=lambda k: -max(hi_of(p[2]) for p in PROJECTS if p[1] == k))
+    rows_n = math.ceil(len(doms) / COLS)
+    TOP = 108
+    H = TOP + rows_n * CH + (rows_n - 1) * GAP + 26
+    chip_w = lambda key: text_w(VALID[key], 12.5) + 18
+    CHW = max(chip_w(k) for k in VALID)
     o = []
     a = o.append
-    a(f'<text x="{PAD}" y="56" class="title">{t["title"]}</text>')
-    sub = (f"{n} projects · {len(DOMS_USED)} research domains · higher is faster · "
-           + ("the list pages through every project" if animated else f"top {WIN} shown"))
+    a(f'<text x="{PAD}" y="56" class="title">Speedup over each project\'s own baseline</text>')
+    sub = f"{N} projects · {len(doms)} research domains · top {K} of each domain"
     a(f'<text x="{PAD}" y="84" class="sub">{sub}</text>')
-    for x, y, color, label in legend:
-        a(f'<rect x="{x:.1f}" y="{y}" width="12" height="12" rx="3" fill="{color}"/>')
-        a(f'<text x="{x + 18:.1f}" y="{y + 11}" class="leg">{label}</text>')
-    if cx_ > PAD:
-        a(f'<line x1="{cx_ - 6:.1f}" y1="{cy_ - 2}" x2="{cx_ - 6:.1f}" y2="{cy_ + 14}" stroke="{GRAY_BAR}"/>')
-    a(people(cx_ + 10, cy_ + 6, MUTED))
-    a(f'<text x="{cx_ + 30:.1f}" y="{cy_ + 11}" class="leg">{t["community"]}</text>')
-    cols = t["cols"]
-    a(f'<text x="{X_RANK}" y="{TOP - 14}" class="col" text-anchor="middle">{cols[0]}</text>')
-    a(f'<text x="{X_NAME}" y="{TOP - 14}" class="col">{cols[1]}</text>')
-    a(f'<text x="{X_VAL}" y="{TOP - 14}" class="col" text-anchor="end">{cols[2]}</text>')
-    a(f'<text x="{X_CHIP}" y="{TOP - 14}" class="col">{cols[3]}</text>')
-    for i in range(WIN):
-        if i % 2 == 0:
-            a(f'<rect x="{PAD - 8}" y="{TOP + i * ROW_H}" width="{W - 2 * PAD + 16}" height="{ROW_H}" rx="6" fill="{STRIPE}"/>')
-    for v in (0, 2, 4, 6, 8, 10):
-        a(f'<line x1="{sx(v):.1f}" y1="{TOP}" x2="{sx(v):.1f}" y2="{bottom}" stroke="{GRID}"/>')
-        a(f'<text x="{sx(v):.1f}" y="{bottom + 18}" class="tick" text-anchor="middle">{v}×</text>')
-    a(f'<line x1="{sx(1):.1f}" y1="{TOP - 6}" x2="{sx(1):.1f}" y2="{bottom}" stroke="{ACCENT}" stroke-dasharray="3 3"/>')
-    a(f'<text x="{sx(1) + 5:.1f}" y="{TOP - 14}" class="tick" style="fill:{ACCENT}">{t["baseline"]}</text>')
-    chip_style = {"bitwise": ("#FBEAEA", "#E7C2C2", ACCENT), "stat": ("#F3F0F0", "#E4DCDC", INK2),
-                  "task": ("#EEF4FA", "#D3E2F0", "#2F5F8A"), "explore": ("#FFFFFF", "#D9CFCF", MUTED),
-                  "manual": ("#F8F1EA", "#E6D5C3", "#7A5634")}
-    a('<g clip-path="url(#win)"><g class="pages">')
-    rows = PROJECTS if animated else PROJECTS[:WIN]
-    for i, (name, d, v, label, est, val) in enumerate(rows):
-        cy = TOP + i * ROW_H + ROW_H / 2
-        color = DOMAINS[d][0]
-        a(f'<text x="{X_RANK}" y="{cy + 4.5:.1f}" class="tick" style="font-size:13px" text-anchor="middle">{i + 1}</text>')
-        a(f'<circle cx="{X_NAME + 5}" cy="{cy:.1f}" r="5" fill="{color}"/>')
-        a(f'<text x="{X_NAME + 18}" y="{cy + 5:.1f}" class="name">{name}</text>')
-        if name in COMMUNITY:
-            a(people(X0 - 26, cy, MUTED))
-        lo, hi = lo_of(v), hi_of(v)
-        if hi > lo:
-            a(f'<path d="{bar_path(X0, cy - BAR_H / 2, sx(hi), BAR_H)}" fill="{color}" fill-opacity=".35"/>')
-        a(f'<path d="{bar_path(X0, cy - BAR_H / 2, sx(lo), BAR_H, 0 if hi > lo else 4)}" fill="{"url(#h-" + d + ")" if est else color}"/>')
-        a(f'<text x="{X_VAL}" y="{cy + 5:.1f}" class="val" text-anchor="end">{label}{"*" if est else ""}</text>')
-        fill, stroke, ink = chip_style[val]
-        chip = t["valid"][val]
-        cw = len(chip) * 7.4 + 20
-        dash = ' stroke-dasharray="3 2"' if val == "explore" else ""
-        a(f'<rect x="{X_CHIP}" y="{cy - 11:.1f}" width="{cw:.0f}" height="22" rx="11" fill="{fill}" stroke="{stroke}"{dash}/>')
-        a(f'<text x="{X_CHIP + cw / 2:.1f}" y="{cy + 4.5:.1f}" style="font-size:12.5px;font-weight:600;fill:{ink}" text-anchor="middle">{chip}</text>')
-    a('</g></g>')
-    # page indicator (animated) or what is not shown (static)
-    yb = bottom + 18
-    if animated:
-        for j, off in enumerate(offs):
-            vis = ' style="opacity:1"' if j == 0 else ' style="opacity:0"'
-            a(f'<text x="{W - PAD}" y="{yb}" class="leg pg p{j}" text-anchor="end"{vis}>{off + 1}–{off + WIN} of {n}</text>')
-        for j in range(P):
-            dx = W - PAD - 92 - (P - 1 - j) * 14
-            a(f'<circle cx="{dx}" cy="{yb - 4.5}" r="4" fill="{GRAY_BAR}"/>')
-            a(f'<circle cx="{dx}" cy="{yb - 4.5}" r="4" fill="{INK2}" class="pg p{j}"{" style=" + chr(34) + "opacity:" + ("1" if j == 0 else "0") + chr(34)}/>')
-    else:
-        a(f'<text x="{W - PAD}" y="{yb}" class="leg" text-anchor="end">+ {n - WIN} more · all {n} below</text>')
-    a(f'<text x="{PAD}" y="{H - 42}" class="foot">* {t["foot"]}</text>')
-    a(f'<text x="{PAD}" y="{H - 22}" class="foot">{t["scope_foot"]}</text>')
-    return svg(H, t["title"], desc, o, defs)
+    lx = PAD + text_w(sub, 15) + 26
+    a(people(lx, 79, MUTED))
+    a(f'<text x="{lx + 20:.1f}" y="84" class="leg">community case</text>')
+    for n, k in enumerate(doms):
+        x0 = PAD + (n % COLS) * (CW + GAP)
+        y0 = TOP + (n // COLS) * (CH + GAP)
+        color, name = DOMAINS[k][0], DOMAINS[k][1]
+        ps = [p for p in PROJECTS if p[1] == k]
+        a(f'<rect x="{x0:.1f}" y="{y0}" width="{CW:.1f}" height="{CH}" rx="12" fill="{SURFACE}" stroke="{BORDER}"/>')
+        a(f'<rect x="{x0 + 16:.1f}" y="{y0 + 14}" width="12" height="12" rx="3" fill="{color}"/>')
+        a(f'<text x="{x0 + 36:.1f}" y="{y0 + 25}" class="name">{name}</text>')
+        a(f'<text x="{x0 + CW - 16:.1f}" y="{y0 + 25}" class="dom" text-anchor="end">{len(ps)} projects</text>')
+        a(f'<line x1="{x0 + 16:.1f}" y1="{y0 + HEAD - 4}" x2="{x0 + CW - 16:.1f}" y2="{y0 + HEAD - 4}" stroke="{GRID}"/>')
+        x_chip_r = x0 + CW - 16
+        x_val = x_chip_r - CHW - 12
+        bx0, bx1 = x0 + 184, x_val - 80
+        for i, (pname, _d, v, label, est, val) in enumerate(ps[:K]):
+            cy = y0 + HEAD + i * RH + RH / 2
+            a(f'<text x="{x0 + 16:.1f}" y="{cy + 5:.1f}" class="lab" style="font-weight:600">{esc(pname)}</text>')
+            if pname in COMMUNITY:
+                a(people(bx0 - 24, cy, MUTED))
+            lo, hi = lo_of(v), hi_of(v)
+            sx = lambda t: bx0 + t / 10 * (bx1 - bx0)
+            if hi > lo:
+                a(f'<path d="{bar_path(bx0, cy - 5, sx(hi), 10, 3)}" fill="{color}" fill-opacity=".35"/>')
+            a(f'<path d="{bar_path(bx0, cy - 5, sx(lo), 10, 0 if hi > lo else 3)}" fill="{color}"/>')
+            a(f'<text x="{x_val:.1f}" y="{cy + 5:.1f}" class="labb" text-anchor="end">{"≈" if est else ""}{label}</text>')
+            fill, stroke, ink = CHIP[val]
+            cw = chip_w(val)
+            dash = ' stroke-dasharray="3 2"' if val == "explore" else ""
+            a(f'<rect x="{x_chip_r - cw:.1f}" y="{cy - 10:.1f}" width="{cw:.1f}" height="20" rx="10" fill="{fill}" stroke="{stroke}"{dash}/>')
+            a(f'<text x="{x_chip_r - cw / 2:.1f}" y="{cy + 4.3:.1f}" text-anchor="middle" style="font-size:12.5px;font-weight:600;fill:{ink}">{VALID[val]}</text>')
+    desc = "; ".join(f"{DOMAINS[k][1]} ({sum(p[1] == k for p in PROJECTS)} projects): "
+                     + ", ".join(f"{p[0]} {p[3]} {VALID[p[5]]}" for p in [q for q in PROJECTS if q[1] == k][:K]) for k in doms)
+    return svg(H, "Speedup over each project's own baseline, top projects per domain", desc, o)
 
 
 OUT = {
     "growth.svg": growth,
-    "leaderboard-pages.svg": lambda: leaderboard(True),
-    "leaderboard-top10.svg": lambda: leaderboard(False),
+    "domains.svg": domain_grid,
 }
 if __name__ == "__main__":
     (HERE / "figures").mkdir(exist_ok=True)
