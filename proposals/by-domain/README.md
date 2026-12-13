@@ -1,4 +1,4 @@
-> **按领域分卡片** · README 效果预览：只改了 [Results](#results) 开头的图，其余与 main 相同 · [← 方案总览](../../README.md)
+> **乙 · 按领域翻页** · README 效果预览：只改了 [Results](#results) 开头的图，其余与 main 相同 · [← 方案总览](../../README.md)
 
 <div align="center">
 
@@ -77,7 +77,7 @@
 
 <a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/growth.svg" alt="31 projects, 8 research domains and 3 hardware platforms since the Oct 19 release, stacked by domain" width="100%"></a>
 
-<a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/domains.svg" alt="Top 3 projects of each of 8 research domains, with speedup and validation" width="100%"></a>
+<a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/domain-pages.svg" alt="Speedup of all 31 projects, one research domain per page, with each project's rank and validation" width="100%"></a>
 
 <details>
 <summary>All 31 projects in one list</summary>

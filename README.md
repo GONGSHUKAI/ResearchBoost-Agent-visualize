@@ -1,8 +1,6 @@
-# README · Results 图改版方案（第三版）
+# README · Results 图改版方案（第四版）
 
 范围：只改 main 分支 README 里 Results 开头的图。合进新 case 时图的高度不变。
-
-[放进 README 看效果 →](proposals/domains/)
 
 ## 1 · 增长图
 
@@ -10,25 +8,30 @@
 
 <img src="proposals/figures/growth.svg" width="100%">
 
-## 2 · 按领域分卡片
+## 2 · 排行榜（自动翻页）
 
-每个领域一张卡片，固定显示该领域加速比最高的 3 个项目，右上角是项目总数，所以卡片高度一致、对得齐。合进一个 case：只有它进了本领域前 3 才会换一行，否则只是项目数 +1；新增一个领域：多一张卡片。全部项目放在下面的「点开看全部」里。
+### 乙 · 按领域翻页
 
-<img src="proposals/figures/domains.svg" width="100%">
+每页一个领域，上方的领域标签跟着当前页高亮；窗口固定 5 行（最大的领域有 5 个项目），项目少的领域下方留空。`#` 是在全部 31 个项目里的排名。
 
-<details>
-<summary>All 31 projects in one list</summary>
+<img src="proposals/figures/domain-pages.svg" width="100%">
 
-<img src="docs/figures/results-overview.svg" width="100%">
+[放进 README 看效果 →](proposals/by-domain/)
 
-</details>
+### 甲 · 按排名翻页（上一版的动画）
 
-## 数据和重画
+10 行窗口，1–10 → 8–17 → 15–24 → 22–31。
 
-两张图都从 [`make_results_overview.py`](docs/figures/make_results_overview.py) 的 `PROJECTS` 读数据，加新 case 的流程不变。增长图额外需要每个项目进 README 的日期和硬件平台列表，写在 [`proposals/make_proposals.py`](proposals/make_proposals.py) 开头；每个领域显示几个项目由 `domain_grid(K=3)` 决定。
+<img src="proposals/figures/leaderboard-pages.svg" width="100%">
+
+[放进 README 看效果 →](proposals/by-rank/)
+
+两个方案下面都保留「All 31 projects in one list」折叠的完整列表。
+
+## 重画
 
 ```bash
-python3 proposals/make_proposals.py   # 重画 proposals/figures/*.svg
+python3 proposals/make_proposals.py   # 数据来自 docs/figures/make_results_overview.py 的 PROJECTS
 ```
 
-原 README 在 [DAGroup-PKU/ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent)；前两版方案（A–D、自动翻页、前 10）在本仓库的提交历史里。
+前几版方案在本仓库的提交历史里。

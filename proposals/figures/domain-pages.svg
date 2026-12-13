@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="396" viewBox="0 0 1000 396" role="img" aria-labelledby="t d">
+<title id="t">Speedup over each project's own baseline, by domain</title>
+<desc id="d">Embodied AI: #1 Motus 9.59× Bitwise, #6 RoboTwin 4.38× Bitwise, #8 FastWAM 3.46× Task metric, #12 OpenWAM 2.54–2.77× Task metric, #28 SuperMimic 1.38× Statistical; Image generation: #2 G-STAR 2.72–6.18× Statistical, #3 RAE 5.32× Statistical, #22 DMD2 1.72× Statistical, #25 JiT 1.56× Statistical; Video generation: #4 Wan2.2-VSA 5.28× Statistical, #5 SANA-WM 4.85× Statistical, #18 Self-Forcing 2.08× Statistical, #20 MiniMax-H3 1.86× Statistical; 3D reconstruction: #7 PIDG (module) 4.17× Task metric, #16 VGGT 2.19× Statistical, #31 3DGS 1.13× Task metric; Computer vision: #9 RF-DETR-Seg 3.16× Bitwise, #10 CoTracker3 3.07× Statistical, #27 nnU-Net 1.42× Statistical; MLLM: #11 LLaVA-OneVision-2 2.2–3.0× Statistical, #13 MetaQuery 2.62× Statistical, #14 LLaVA 2.39× Statistical, #19 R3 2.08× Bitwise, #21 BAGEL 1.82× Statistical; AI for Science: #15 ProteinMPNN 2.25× Exploratory, #23 State 1.68× Statistical, #26 Protenix 1.55× Manual review, #29 FermiNet 1.25× Bitwise; LLM: #17 YOCO 2.12× Statistical, #24 LLM2Vec 1.60× Statistical, #30 NanoChat 1.20× Statistical</desc>
+<defs><clipPath id="win"><rect x="0" y="182" width="1000" height="170"/></clipPath><style>@keyframes pg{0.00%,10.64%{transform:translateY(0.0px)}12.50%,23.14%{transform:translateY(-170.0px)}25.00%,35.64%{transform:translateY(-340.0px)}37.50%,48.14%{transform:translateY(-510.0px)}50.00%,60.64%{transform:translateY(-680.0px)}62.50%,73.14%{transform:translateY(-850.0px)}75.00%,85.64%{transform:translateY(-1020.0px)}87.50%,98.14%{transform:translateY(-1190.0px)}100%{transform:translateY(-1360.0px)}}.pages{animation:pg 37.6s ease-in-out infinite}@keyframes p0{0%,11.57%{opacity:1}11.58%,99.07%{opacity:0}99.08%,100%{opacity:1}}.p0{animation:p0 37.6s step-end infinite}@keyframes p1{0%,11.57%{opacity:0}11.58%,24.07%{opacity:1}24.08%,100%{opacity:0}}.p1{animation:p1 37.6s step-end infinite}@keyframes p2{0%,24.07%{opacity:0}24.08%,36.57%{opacity:1}36.58%,100%{opacity:0}}.p2{animation:p2 37.6s step-end infinite}@keyframes p3{0%,36.57%{opacity:0}36.58%,49.07%{opacity:1}49.08%,100%{opacity:0}}.p3{animation:p3 37.6s step-end infinite}@keyframes p4{0%,49.07%{opacity:0}49.08%,61.57%{opacity:1}61.58%,100%{opacity:0}}.p4{animation:p4 37.6s step-end infinite}@keyframes p5{0%,61.57%{opacity:0}61.58%,74.07%{opacity:1}74.08%,100%{opacity:0}}.p5{animation:p5 37.6s step-end infinite}@keyframes p6{0%,74.07%{opacity:0}74.08%,86.57%{opacity:1}86.58%,100%{opacity:0}}.p6{animation:p6 37.6s step-end infinite}@keyframes p7{0%,86.57%{opacity:0}86.58%,99.07%{opacity:1}99.08%,100%{opacity:0}}.p7{animation:p7 37.6s step-end infinite}@media (prefers-reduced-motion:reduce){.pages,.pg{animation:none}}</style><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.title{font-size:26px;font-weight:700;fill:#241B1C}.sub{font-size:15px;fill:#867678}.col{font-size:12.5px;font-weight:600;fill:#867678;letter-spacing:.04em}.name{font-size:15.5px;font-weight:600;fill:#241B1C}.dom{font-size:13px;fill:#867678}.val{font-size:15.5px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.leg{font-size:13px;fill:#4E4244}.tick{font-size:12px;fill:#867678;font-variant-numeric:tabular-nums}.foot{font-size:12.5px;fill:#867678}.kpi{font-size:34px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.kpil{font-size:13.5px;fill:#867678}.lab{font-size:14px;fill:#241B1C}.labb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}.row{font-size:14px;fill:#4E4244}.rowb{font-size:14px;font-weight:700;fill:#241B1C;font-variant-numeric:tabular-nums}</style></defs>
+<rect x="0.5" y="0.5" width="999" height="395" rx="16" fill="#FFFFFF" stroke="#EEE4E4"/>
+<text x="36" y="56" class="title">Speedup over each project's own baseline</text>
+<text x="36" y="84" class="sub">31 projects · 8 research domains · # = rank among all 31</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="845.6" cy="76.2" r="2.1"/><path d="M842.4 84.5Q842.8 79.6 845.6 79.6Q848.6 79.6 849.2 84.5Z"/></g><circle cx="841.0" cy="76.9" r="2.5"/><path d="M836.6 85.0Q837.0 80.4 841.0 80.4Q845.0 80.4 845.4 85.0Z"/></g>
+<text x="856" y="84" class="leg">community case</text>
+<rect x="36.0" y="104" width="129.3" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="52.0" cy="120.0" r="5" fill="#6250d6"/>
+<text x="64.0" y="125.0" class="leg" style="fill:#867678">Embodied AI</text>
+<rect x="177.7" y="104" width="115.7" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="193.7" cy="120.0" r="5" fill="#eb6834"/>
+<text x="205.7" y="125.0" class="leg" style="fill:#867678">Image gen</text>
+<rect x="305.8" y="104" width="107.8" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="321.8" cy="120.0" r="5" fill="#eda100"/>
+<text x="333.8" y="125.0" class="leg" style="fill:#867678">Video gen</text>
+<rect x="426.1" y="104" width="102.7" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="442.1" cy="120.0" r="5" fill="#333333"/>
+<text x="454.1" y="125.0" class="leg" style="fill:#867678">3D recon</text>
+<rect x="541.2" y="104" width="84.5" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="557.2" cy="120.0" r="5" fill="#087f86"/>
+<text x="569.2" y="125.0" class="leg" style="fill:#867678">Vision</text>
+<rect x="638.1" y="104" width="86.5" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="654.1" cy="120.0" r="5" fill="#1baf7a"/>
+<text x="666.1" y="125.0" class="leg" style="fill:#867678">MLLM</text>
+<rect x="737.0" y="104" width="139.7" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="753.0" cy="120.0" r="5" fill="#e87ba4"/>
+<text x="765.0" y="125.0" class="leg" style="fill:#867678">AI for Science</text>
+<rect x="889.1" y="104" width="74.9" height="32" rx="16.0" fill="#FFFFFF" stroke="#EEE4E4"/>
+<circle cx="905.1" cy="120.0" r="5" fill="#2a78d6"/>
+<text x="917.1" y="125.0" class="leg" style="fill:#867678">LLM</text>
+<g class="pg p0" style="opacity:1"><rect x="36.0" y="104" width="129.3" height="32" rx="16.0" fill="#FAF6F6" stroke="#6250d6" stroke-width="2"/><circle cx="52.0" cy="120.0" r="5" fill="#6250d6"/><text x="64.0" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">Embodied AI</text></g>
+<g class="pg p1" style="opacity:0"><rect x="177.7" y="104" width="115.7" height="32" rx="16.0" fill="#FAF6F6" stroke="#eb6834" stroke-width="2"/><circle cx="193.7" cy="120.0" r="5" fill="#eb6834"/><text x="205.7" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">Image gen</text></g>
+<g class="pg p2" style="opacity:0"><rect x="305.8" y="104" width="107.8" height="32" rx="16.0" fill="#FAF6F6" stroke="#eda100" stroke-width="2"/><circle cx="321.8" cy="120.0" r="5" fill="#eda100"/><text x="333.8" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">Video gen</text></g>
+<g class="pg p3" style="opacity:0"><rect x="426.1" y="104" width="102.7" height="32" rx="16.0" fill="#FAF6F6" stroke="#333333" stroke-width="2"/><circle cx="442.1" cy="120.0" r="5" fill="#333333"/><text x="454.1" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">3D recon</text></g>
+<g class="pg p4" style="opacity:0"><rect x="541.2" y="104" width="84.5" height="32" rx="16.0" fill="#FAF6F6" stroke="#087f86" stroke-width="2"/><circle cx="557.2" cy="120.0" r="5" fill="#087f86"/><text x="569.2" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">Vision</text></g>
+<g class="pg p5" style="opacity:0"><rect x="638.1" y="104" width="86.5" height="32" rx="16.0" fill="#FAF6F6" stroke="#1baf7a" stroke-width="2"/><circle cx="654.1" cy="120.0" r="5" fill="#1baf7a"/><text x="666.1" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">MLLM</text></g>
+<g class="pg p6" style="opacity:0"><rect x="737.0" y="104" width="139.7" height="32" rx="16.0" fill="#FAF6F6" stroke="#e87ba4" stroke-width="2"/><circle cx="753.0" cy="120.0" r="5" fill="#e87ba4"/><text x="765.0" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">AI for Science</text></g>
+<g class="pg p7" style="opacity:0"><rect x="889.1" y="104" width="74.9" height="32" rx="16.0" fill="#FAF6F6" stroke="#2a78d6" stroke-width="2"/><circle cx="905.1" cy="120.0" r="5" fill="#2a78d6"/><text x="917.1" y="125.0" class="leg" style="fill:#241B1C;font-weight:700">LLM</text></g>
+<text x="50" y="168" class="col" text-anchor="middle">#</text>
+<text x="82" y="168" class="col">Project</text>
+<text x="776" y="168" class="col" text-anchor="end">Speedup</text>
+<text x="808" y="168" class="col">Validation</text>
+<line x1="290.0" y1="182" x2="290.0" y2="352" stroke="#F1EAEA"/>
+<text x="290.0" y="370" class="tick" text-anchor="middle">0×</text>
+<line x1="368.0" y1="182" x2="368.0" y2="352" stroke="#F1EAEA"/>
+<text x="368.0" y="370" class="tick" text-anchor="middle">2×</text>
+<line x1="446.0" y1="182" x2="446.0" y2="352" stroke="#F1EAEA"/>
+<text x="446.0" y="370" class="tick" text-anchor="middle">4×</text>
+<line x1="524.0" y1="182" x2="524.0" y2="352" stroke="#F1EAEA"/>
+<text x="524.0" y="370" class="tick" text-anchor="middle">6×</text>
+<line x1="602.0" y1="182" x2="602.0" y2="352" stroke="#F1EAEA"/>
+<text x="602.0" y="370" class="tick" text-anchor="middle">8×</text>
+<line x1="680.0" y1="182" x2="680.0" y2="352" stroke="#F1EAEA"/>
+<text x="680.0" y="370" class="tick" text-anchor="middle">10×</text>
+<line x1="329.0" y1="176" x2="329.0" y2="352" stroke="#8C0000" stroke-dasharray="3 3"/>
+<text x="334.0" y="168" class="tick" style="fill:#8C0000">1× baseline</text>
+<g clip-path="url(#win)"><g class="pages">
+<rect x="28" y="182" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="203.5" class="tick" style="font-size:13px" text-anchor="middle">1</text>
+<circle cx="87" cy="199.0" r="5" fill="#6250d6"/>
+<text x="100" y="204.0" class="name">Motus</text>
+<path d="M290.0 192.0H660.0Q664.0 192.0 664.0 196.0V202.0Q664.0 206.0 660.0 206.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="204.0" class="val" text-anchor="end">9.59×</text>
+<rect x="808" y="188.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="203.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<text x="50" y="237.5" class="tick" style="font-size:13px" text-anchor="middle">6</text>
+<circle cx="87" cy="233.0" r="5" fill="#6250d6"/>
+<text x="100" y="238.0" class="name">RoboTwin</text>
+<path d="M290.0 226.0H456.8Q460.8 226.0 460.8 230.0V236.0Q460.8 240.0 456.8 240.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="238.0" class="val" text-anchor="end">≈4.38×</text>
+<rect x="808" y="222.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="237.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<rect x="28" y="250" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="271.5" class="tick" style="font-size:13px" text-anchor="middle">8</text>
+<circle cx="87" cy="267.0" r="5" fill="#6250d6"/>
+<text x="100" y="272.0" class="name">FastWAM</text>
+<path d="M290.0 260.0H420.9Q424.9 260.0 424.9 264.0V270.0Q424.9 274.0 420.9 274.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="272.0" class="val" text-anchor="end">3.46×</text>
+<rect x="808" y="256.0" width="101" height="22" rx="11" fill="#EEF4FA" stroke="#D3E2F0"/>
+<text x="858.7" y="271.5" style="font-size:12.5px;font-weight:600;fill:#2F5F8A" text-anchor="middle">Task metric</text>
+<text x="50" y="305.5" class="tick" style="font-size:13px" text-anchor="middle">12</text>
+<circle cx="87" cy="301.0" r="5" fill="#6250d6"/>
+<text x="100" y="306.0" class="name">OpenWAM</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="298.2" r="2.1"/><path d="M270.4 306.5Q270.8 301.6 273.6 301.6Q276.6 301.6 277.2 306.5Z"/></g><circle cx="269.0" cy="298.9" r="2.5"/><path d="M264.6 307.0Q265.0 302.4 269.0 302.4Q273.0 302.4 273.4 307.0Z"/></g>
+<path d="M290.0 294.0H394.0Q398.0 294.0 398.0 298.0V304.0Q398.0 308.0 394.0 308.0H290.0Z" fill="#6250d6" fill-opacity=".35"/>
+<path d="M290.0 294.0H389.1Q389.1 294.0 389.1 294.0V308.0Q389.1 308.0 389.1 308.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="306.0" class="val" text-anchor="end">2.54–2.77×</text>
+<rect x="808" y="290.0" width="101" height="22" rx="11" fill="#EEF4FA" stroke="#D3E2F0"/>
+<text x="858.7" y="305.5" style="font-size:12.5px;font-weight:600;fill:#2F5F8A" text-anchor="middle">Task metric</text>
+<rect x="28" y="318" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="339.5" class="tick" style="font-size:13px" text-anchor="middle">28</text>
+<circle cx="87" cy="335.0" r="5" fill="#6250d6"/>
+<text x="100" y="340.0" class="name">SuperMimic</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="332.2" r="2.1"/><path d="M270.4 340.5Q270.8 335.6 273.6 335.6Q276.6 335.6 277.2 340.5Z"/></g><circle cx="269.0" cy="332.9" r="2.5"/><path d="M264.6 341.0Q265.0 336.4 269.0 336.4Q273.0 336.4 273.4 341.0Z"/></g>
+<path d="M290.0 328.0H339.9Q343.9 328.0 343.9 332.0V338.0Q343.9 342.0 339.9 342.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="340.0" class="val" text-anchor="end">1.38×</text>
+<rect x="808" y="324.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="339.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="352" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="373.5" class="tick" style="font-size:13px" text-anchor="middle">2</text>
+<circle cx="87" cy="369.0" r="5" fill="#eb6834"/>
+<text x="100" y="374.0" class="name">G-STAR</text>
+<path d="M290.0 362.0H527.0Q531.0 362.0 531.0 366.0V372.0Q531.0 376.0 527.0 376.0H290.0Z" fill="#eb6834" fill-opacity=".35"/>
+<path d="M290.0 362.0H396.1Q396.1 362.0 396.1 362.0V376.0Q396.1 376.0 396.1 376.0H290.0Z" fill="#eb6834"/>
+<text x="776" y="374.0" class="val" text-anchor="end">2.72–6.18×</text>
+<rect x="808" y="358.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="373.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="407.5" class="tick" style="font-size:13px" text-anchor="middle">3</text>
+<circle cx="87" cy="403.0" r="5" fill="#eb6834"/>
+<text x="100" y="408.0" class="name">RAE</text>
+<path d="M290.0 396.0H493.5Q497.5 396.0 497.5 400.0V406.0Q497.5 410.0 493.5 410.0H290.0Z" fill="#eb6834"/>
+<text x="776" y="408.0" class="val" text-anchor="end">5.32×</text>
+<rect x="808" y="392.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="407.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="420" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="441.5" class="tick" style="font-size:13px" text-anchor="middle">22</text>
+<circle cx="87" cy="437.0" r="5" fill="#eb6834"/>
+<text x="100" y="442.0" class="name">DMD2</text>
+<path d="M290.0 430.0H353.1Q357.1 430.0 357.1 434.0V440.0Q357.1 444.0 353.1 444.0H290.0Z" fill="#eb6834"/>
+<text x="776" y="442.0" class="val" text-anchor="end">1.72×</text>
+<rect x="808" y="426.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="441.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="475.5" class="tick" style="font-size:13px" text-anchor="middle">25</text>
+<circle cx="87" cy="471.0" r="5" fill="#eb6834"/>
+<text x="100" y="476.0" class="name">JiT</text>
+<path d="M290.0 464.0H346.8Q350.8 464.0 350.8 468.0V474.0Q350.8 478.0 346.8 478.0H290.0Z" fill="#eb6834"/>
+<text x="776" y="476.0" class="val" text-anchor="end">1.56×</text>
+<rect x="808" y="460.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="475.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="522" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="543.5" class="tick" style="font-size:13px" text-anchor="middle">4</text>
+<circle cx="87" cy="539.0" r="5" fill="#eda100"/>
+<text x="100" y="544.0" class="name">Wan2.2-VSA</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="536.2" r="2.1"/><path d="M270.4 544.5Q270.8 539.6 273.6 539.6Q276.6 539.6 277.2 544.5Z"/></g><circle cx="269.0" cy="536.9" r="2.5"/><path d="M264.6 545.0Q265.0 540.4 269.0 540.4Q273.0 540.4 273.4 545.0Z"/></g>
+<path d="M290.0 532.0H492.0Q496.0 532.0 496.0 536.0V542.0Q496.0 546.0 492.0 546.0H290.0Z" fill="#eda100"/>
+<text x="776" y="544.0" class="val" text-anchor="end">5.28×</text>
+<rect x="808" y="528.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="543.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="577.5" class="tick" style="font-size:13px" text-anchor="middle">5</text>
+<circle cx="87" cy="573.0" r="5" fill="#eda100"/>
+<text x="100" y="578.0" class="name">SANA-WM</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="570.2" r="2.1"/><path d="M270.4 578.5Q270.8 573.6 273.6 573.6Q276.6 573.6 277.2 578.5Z"/></g><circle cx="269.0" cy="570.9" r="2.5"/><path d="M264.6 579.0Q265.0 574.4 269.0 574.4Q273.0 574.4 273.4 579.0Z"/></g>
+<path d="M290.0 566.0H475.3Q479.3 566.0 479.3 570.0V576.0Q479.3 580.0 475.3 580.0H290.0Z" fill="#eda100"/>
+<text x="776" y="578.0" class="val" text-anchor="end">4.85×</text>
+<rect x="808" y="562.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="577.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="590" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="611.5" class="tick" style="font-size:13px" text-anchor="middle">18</text>
+<circle cx="87" cy="607.0" r="5" fill="#eda100"/>
+<text x="100" y="612.0" class="name">Self-Forcing</text>
+<path d="M290.0 600.0H367.1Q371.1 600.0 371.1 604.0V610.0Q371.1 614.0 367.1 614.0H290.0Z" fill="#eda100"/>
+<text x="776" y="612.0" class="val" text-anchor="end">2.08×</text>
+<rect x="808" y="596.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="611.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="645.5" class="tick" style="font-size:13px" text-anchor="middle">20</text>
+<circle cx="87" cy="641.0" r="5" fill="#eda100"/>
+<text x="100" y="646.0" class="name">MiniMax-H3</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="638.2" r="2.1"/><path d="M270.4 646.5Q270.8 641.6 273.6 641.6Q276.6 641.6 277.2 646.5Z"/></g><circle cx="269.0" cy="638.9" r="2.5"/><path d="M264.6 647.0Q265.0 642.4 269.0 642.4Q273.0 642.4 273.4 647.0Z"/></g>
+<path d="M290.0 634.0H358.4Q362.4 634.0 362.4 638.0V644.0Q362.4 648.0 358.4 648.0H290.0Z" fill="#eda100"/>
+<text x="776" y="646.0" class="val" text-anchor="end">1.86×</text>
+<rect x="808" y="630.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="645.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="692" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="713.5" class="tick" style="font-size:13px" text-anchor="middle">7</text>
+<circle cx="87" cy="709.0" r="5" fill="#333333"/>
+<text x="100" y="714.0" class="name">PIDG (module)</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="706.2" r="2.1"/><path d="M270.4 714.5Q270.8 709.6 273.6 709.6Q276.6 709.6 277.2 714.5Z"/></g><circle cx="269.0" cy="706.9" r="2.5"/><path d="M264.6 715.0Q265.0 710.4 269.0 710.4Q273.0 710.4 273.4 715.0Z"/></g>
+<path d="M290.0 702.0H448.8Q452.8 702.0 452.8 706.0V712.0Q452.8 716.0 448.8 716.0H290.0Z" fill="#333333"/>
+<text x="776" y="714.0" class="val" text-anchor="end">4.17×</text>
+<rect x="808" y="698.0" width="101" height="22" rx="11" fill="#EEF4FA" stroke="#D3E2F0"/>
+<text x="858.7" y="713.5" style="font-size:12.5px;font-weight:600;fill:#2F5F8A" text-anchor="middle">Task metric</text>
+<text x="50" y="747.5" class="tick" style="font-size:13px" text-anchor="middle">16</text>
+<circle cx="87" cy="743.0" r="5" fill="#333333"/>
+<text x="100" y="748.0" class="name">VGGT</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="740.2" r="2.1"/><path d="M270.4 748.5Q270.8 743.6 273.6 743.6Q276.6 743.6 277.2 748.5Z"/></g><circle cx="269.0" cy="740.9" r="2.5"/><path d="M264.6 749.0Q265.0 744.4 269.0 744.4Q273.0 744.4 273.4 749.0Z"/></g>
+<path d="M290.0 736.0H371.2Q375.2 736.0 375.2 740.0V746.0Q375.2 750.0 371.2 750.0H290.0Z" fill="#333333"/>
+<text x="776" y="748.0" class="val" text-anchor="end">2.19×</text>
+<rect x="808" y="732.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="747.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="760" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="781.5" class="tick" style="font-size:13px" text-anchor="middle">31</text>
+<circle cx="87" cy="777.0" r="5" fill="#333333"/>
+<text x="100" y="782.0" class="name">3DGS</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="774.2" r="2.1"/><path d="M270.4 782.5Q270.8 777.6 273.6 777.6Q276.6 777.6 277.2 782.5Z"/></g><circle cx="269.0" cy="774.9" r="2.5"/><path d="M264.6 783.0Q265.0 778.4 269.0 778.4Q273.0 778.4 273.4 783.0Z"/></g>
+<path d="M290.0 770.0H330.1Q334.1 770.0 334.1 774.0V780.0Q334.1 784.0 330.1 784.0H290.0Z" fill="#333333"/>
+<text x="776" y="782.0" class="val" text-anchor="end">1.13×</text>
+<rect x="808" y="766.0" width="101" height="22" rx="11" fill="#EEF4FA" stroke="#D3E2F0"/>
+<text x="858.7" y="781.5" style="font-size:12.5px;font-weight:600;fill:#2F5F8A" text-anchor="middle">Task metric</text>
+<rect x="28" y="862" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="883.5" class="tick" style="font-size:13px" text-anchor="middle">9</text>
+<circle cx="87" cy="879.0" r="5" fill="#087f86"/>
+<text x="100" y="884.0" class="name">RF-DETR-Seg</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="876.2" r="2.1"/><path d="M270.4 884.5Q270.8 879.6 273.6 879.6Q276.6 879.6 277.2 884.5Z"/></g><circle cx="269.0" cy="876.9" r="2.5"/><path d="M264.6 885.0Q265.0 880.4 269.0 880.4Q273.0 880.4 273.4 885.0Z"/></g>
+<path d="M290.0 872.0H409.4Q413.4 872.0 413.4 876.0V882.0Q413.4 886.0 409.4 886.0H290.0Z" fill="#087f86"/>
+<text x="776" y="884.0" class="val" text-anchor="end">3.16×</text>
+<rect x="808" y="868.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="883.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<text x="50" y="917.5" class="tick" style="font-size:13px" text-anchor="middle">10</text>
+<circle cx="87" cy="913.0" r="5" fill="#087f86"/>
+<text x="100" y="918.0" class="name">CoTracker3</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="910.2" r="2.1"/><path d="M270.4 918.5Q270.8 913.6 273.6 913.6Q276.6 913.6 277.2 918.5Z"/></g><circle cx="269.0" cy="910.9" r="2.5"/><path d="M264.6 919.0Q265.0 914.4 269.0 914.4Q273.0 914.4 273.4 919.0Z"/></g>
+<path d="M290.0 906.0H405.9Q409.9 906.0 409.9 910.0V916.0Q409.9 920.0 405.9 920.0H290.0Z" fill="#087f86"/>
+<text x="776" y="918.0" class="val" text-anchor="end">3.07×</text>
+<rect x="808" y="902.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="917.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="930" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="951.5" class="tick" style="font-size:13px" text-anchor="middle">27</text>
+<circle cx="87" cy="947.0" r="5" fill="#087f86"/>
+<text x="100" y="952.0" class="name">nnU-Net</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="944.2" r="2.1"/><path d="M270.4 952.5Q270.8 947.6 273.6 947.6Q276.6 947.6 277.2 952.5Z"/></g><circle cx="269.0" cy="944.9" r="2.5"/><path d="M264.6 953.0Q265.0 948.4 269.0 948.4Q273.0 948.4 273.4 953.0Z"/></g>
+<path d="M290.0 940.0H341.4Q345.4 940.0 345.4 944.0V950.0Q345.4 954.0 341.4 954.0H290.0Z" fill="#087f86"/>
+<text x="776" y="952.0" class="val" text-anchor="end">1.42×</text>
+<rect x="808" y="936.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="951.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="1032" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1053.5" class="tick" style="font-size:13px" text-anchor="middle">11</text>
+<circle cx="87" cy="1049.0" r="5" fill="#1baf7a"/>
+<text x="100" y="1054.0" class="name">LLaVA-OneVision-2</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1046.2" r="2.1"/><path d="M270.4 1054.5Q270.8 1049.6 273.6 1049.6Q276.6 1049.6 277.2 1054.5Z"/></g><circle cx="269.0" cy="1046.9" r="2.5"/><path d="M264.6 1055.0Q265.0 1050.4 269.0 1050.4Q273.0 1050.4 273.4 1055.0Z"/></g>
+<path d="M290.0 1042.0H403.0Q407.0 1042.0 407.0 1046.0V1052.0Q407.0 1056.0 403.0 1056.0H290.0Z" fill="#1baf7a" fill-opacity=".35"/>
+<path d="M290.0 1042.0H375.8Q375.8 1042.0 375.8 1042.0V1056.0Q375.8 1056.0 375.8 1056.0H290.0Z" fill="#1baf7a"/>
+<text x="776" y="1054.0" class="val" text-anchor="end">2.2–3.0×</text>
+<rect x="808" y="1038.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1053.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="1087.5" class="tick" style="font-size:13px" text-anchor="middle">13</text>
+<circle cx="87" cy="1083.0" r="5" fill="#1baf7a"/>
+<text x="100" y="1088.0" class="name">MetaQuery</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1080.2" r="2.1"/><path d="M270.4 1088.5Q270.8 1083.6 273.6 1083.6Q276.6 1083.6 277.2 1088.5Z"/></g><circle cx="269.0" cy="1080.9" r="2.5"/><path d="M264.6 1089.0Q265.0 1084.4 269.0 1084.4Q273.0 1084.4 273.4 1089.0Z"/></g>
+<path d="M290.0 1076.0H388.1Q392.1 1076.0 392.1 1080.0V1086.0Q392.1 1090.0 388.1 1090.0H290.0Z" fill="#1baf7a"/>
+<text x="776" y="1088.0" class="val" text-anchor="end">2.62×</text>
+<rect x="808" y="1072.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1087.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="1100" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1121.5" class="tick" style="font-size:13px" text-anchor="middle">14</text>
+<circle cx="87" cy="1117.0" r="5" fill="#1baf7a"/>
+<text x="100" y="1122.0" class="name">LLaVA</text>
+<path d="M290.0 1110.0H379.2Q383.2 1110.0 383.2 1114.0V1120.0Q383.2 1124.0 379.2 1124.0H290.0Z" fill="#1baf7a"/>
+<text x="776" y="1122.0" class="val" text-anchor="end">2.39×</text>
+<rect x="808" y="1106.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1121.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="1155.5" class="tick" style="font-size:13px" text-anchor="middle">19</text>
+<circle cx="87" cy="1151.0" r="5" fill="#1baf7a"/>
+<text x="100" y="1156.0" class="name">R3</text>
+<path d="M290.0 1144.0H367.1Q371.1 1144.0 371.1 1148.0V1154.0Q371.1 1158.0 367.1 1158.0H290.0Z" fill="#1baf7a"/>
+<text x="776" y="1156.0" class="val" text-anchor="end">2.08×</text>
+<rect x="808" y="1140.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="1155.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<rect x="28" y="1168" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1189.5" class="tick" style="font-size:13px" text-anchor="middle">21</text>
+<circle cx="87" cy="1185.0" r="5" fill="#1baf7a"/>
+<text x="100" y="1190.0" class="name">BAGEL</text>
+<path d="M290.0 1178.0H357.0Q361.0 1178.0 361.0 1182.0V1188.0Q361.0 1192.0 357.0 1192.0H290.0Z" fill="#1baf7a"/>
+<text x="776" y="1190.0" class="val" text-anchor="end">1.82×</text>
+<rect x="808" y="1174.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1189.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="1202" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1223.5" class="tick" style="font-size:13px" text-anchor="middle">15</text>
+<circle cx="87" cy="1219.0" r="5" fill="#e87ba4"/>
+<text x="100" y="1224.0" class="name">ProteinMPNN</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1216.2" r="2.1"/><path d="M270.4 1224.5Q270.8 1219.6 273.6 1219.6Q276.6 1219.6 277.2 1224.5Z"/></g><circle cx="269.0" cy="1216.9" r="2.5"/><path d="M264.6 1225.0Q265.0 1220.4 269.0 1220.4Q273.0 1220.4 273.4 1225.0Z"/></g>
+<path d="M290.0 1212.0H373.8Q377.8 1212.0 377.8 1216.0V1222.0Q377.8 1226.0 373.8 1226.0H290.0Z" fill="#e87ba4"/>
+<text x="776" y="1224.0" class="val" text-anchor="end">2.25×</text>
+<rect x="808" y="1208.0" width="101" height="22" rx="11" fill="#FFFFFF" stroke="#D9CFCF" stroke-dasharray="3 2"/>
+<text x="858.7" y="1223.5" style="font-size:12.5px;font-weight:600;fill:#867678" text-anchor="middle">Exploratory</text>
+<text x="50" y="1257.5" class="tick" style="font-size:13px" text-anchor="middle">23</text>
+<circle cx="87" cy="1253.0" r="5" fill="#e87ba4"/>
+<text x="100" y="1258.0" class="name">State</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1250.2" r="2.1"/><path d="M270.4 1258.5Q270.8 1253.6 273.6 1253.6Q276.6 1253.6 277.2 1258.5Z"/></g><circle cx="269.0" cy="1250.9" r="2.5"/><path d="M264.6 1259.0Q265.0 1254.4 269.0 1254.4Q273.0 1254.4 273.4 1259.0Z"/></g>
+<path d="M290.0 1246.0H351.3Q355.3 1246.0 355.3 1250.0V1256.0Q355.3 1260.0 351.3 1260.0H290.0Z" fill="#e87ba4"/>
+<text x="776" y="1258.0" class="val" text-anchor="end">1.68×</text>
+<rect x="808" y="1242.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1257.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="1270" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1291.5" class="tick" style="font-size:13px" text-anchor="middle">26</text>
+<circle cx="87" cy="1287.0" r="5" fill="#e87ba4"/>
+<text x="100" y="1292.0" class="name">Protenix</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1284.2" r="2.1"/><path d="M270.4 1292.5Q270.8 1287.6 273.6 1287.6Q276.6 1287.6 277.2 1292.5Z"/></g><circle cx="269.0" cy="1284.9" r="2.5"/><path d="M264.6 1293.0Q265.0 1288.4 269.0 1288.4Q273.0 1288.4 273.4 1293.0Z"/></g>
+<path d="M290.0 1280.0H346.5Q350.5 1280.0 350.5 1284.0V1290.0Q350.5 1294.0 346.5 1294.0H290.0Z" fill="#e87ba4"/>
+<text x="776" y="1292.0" class="val" text-anchor="end">1.55×</text>
+<rect x="808" y="1276.0" width="116" height="22" rx="11" fill="#F8F1EA" stroke="#E6D5C3"/>
+<text x="866.1" y="1291.5" style="font-size:12.5px;font-weight:600;fill:#7A5634" text-anchor="middle">Manual review</text>
+<text x="50" y="1325.5" class="tick" style="font-size:13px" text-anchor="middle">29</text>
+<circle cx="87" cy="1321.0" r="5" fill="#e87ba4"/>
+<text x="100" y="1326.0" class="name">FermiNet</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1318.2" r="2.1"/><path d="M270.4 1326.5Q270.8 1321.6 273.6 1321.6Q276.6 1321.6 277.2 1326.5Z"/></g><circle cx="269.0" cy="1318.9" r="2.5"/><path d="M264.6 1327.0Q265.0 1322.4 269.0 1322.4Q273.0 1322.4 273.4 1327.0Z"/></g>
+<path d="M290.0 1314.0H334.8Q338.8 1314.0 338.8 1318.0V1324.0Q338.8 1328.0 334.8 1328.0H290.0Z" fill="#e87ba4"/>
+<text x="776" y="1326.0" class="val" text-anchor="end">1.25×</text>
+<rect x="808" y="1310.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="1325.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<rect x="28" y="1372" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1393.5" class="tick" style="font-size:13px" text-anchor="middle">17</text>
+<circle cx="87" cy="1389.0" r="5" fill="#2a78d6"/>
+<text x="100" y="1394.0" class="name">YOCO</text>
+<path d="M290.0 1382.0H368.7Q372.7 1382.0 372.7 1386.0V1392.0Q372.7 1396.0 368.7 1396.0H290.0Z" fill="#2a78d6"/>
+<text x="776" y="1394.0" class="val" text-anchor="end">2.12×</text>
+<rect x="808" y="1378.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1393.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<text x="50" y="1427.5" class="tick" style="font-size:13px" text-anchor="middle">24</text>
+<circle cx="87" cy="1423.0" r="5" fill="#2a78d6"/>
+<text x="100" y="1428.0" class="name">LLM2Vec</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1420.2" r="2.1"/><path d="M270.4 1428.5Q270.8 1423.6 273.6 1423.6Q276.6 1423.6 277.2 1428.5Z"/></g><circle cx="269.0" cy="1420.9" r="2.5"/><path d="M264.6 1429.0Q265.0 1424.4 269.0 1424.4Q273.0 1424.4 273.4 1429.0Z"/></g>
+<path d="M290.0 1416.0H348.4Q352.4 1416.0 352.4 1420.0V1426.0Q352.4 1430.0 348.4 1430.0H290.0Z" fill="#2a78d6"/>
+<text x="776" y="1428.0" class="val" text-anchor="end">1.60×</text>
+<rect x="808" y="1412.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1427.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="1440" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1461.5" class="tick" style="font-size:13px" text-anchor="middle">30</text>
+<circle cx="87" cy="1457.0" r="5" fill="#2a78d6"/>
+<text x="100" y="1462.0" class="name">NanoChat</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1454.2" r="2.1"/><path d="M270.4 1462.5Q270.8 1457.6 273.6 1457.6Q276.6 1457.6 277.2 1462.5Z"/></g><circle cx="269.0" cy="1454.9" r="2.5"/><path d="M264.6 1463.0Q265.0 1458.4 269.0 1458.4Q273.0 1458.4 273.4 1463.0Z"/></g>
+<path d="M290.0 1450.0H332.8Q336.8 1450.0 336.8 1454.0V1460.0Q336.8 1464.0 332.8 1464.0H290.0Z" fill="#2a78d6"/>
+<text x="776" y="1462.0" class="val" text-anchor="end">1.20×</text>
+<rect x="808" y="1446.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1461.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+<rect x="28" y="1542" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1563.5" class="tick" style="font-size:13px" text-anchor="middle">1</text>
+<circle cx="87" cy="1559.0" r="5" fill="#6250d6"/>
+<text x="100" y="1564.0" class="name">Motus</text>
+<path d="M290.0 1552.0H660.0Q664.0 1552.0 664.0 1556.0V1562.0Q664.0 1566.0 660.0 1566.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="1564.0" class="val" text-anchor="end">9.59×</text>
+<rect x="808" y="1548.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="1563.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<text x="50" y="1597.5" class="tick" style="font-size:13px" text-anchor="middle">6</text>
+<circle cx="87" cy="1593.0" r="5" fill="#6250d6"/>
+<text x="100" y="1598.0" class="name">RoboTwin</text>
+<path d="M290.0 1586.0H456.8Q460.8 1586.0 460.8 1590.0V1596.0Q460.8 1600.0 456.8 1600.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="1598.0" class="val" text-anchor="end">≈4.38×</text>
+<rect x="808" y="1582.0" width="72" height="22" rx="11" fill="#FBEAEA" stroke="#E7C2C2"/>
+<text x="843.9" y="1597.5" style="font-size:12.5px;font-weight:600;fill:#8C0000" text-anchor="middle">Bitwise</text>
+<rect x="28" y="1610" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1631.5" class="tick" style="font-size:13px" text-anchor="middle">8</text>
+<circle cx="87" cy="1627.0" r="5" fill="#6250d6"/>
+<text x="100" y="1632.0" class="name">FastWAM</text>
+<path d="M290.0 1620.0H420.9Q424.9 1620.0 424.9 1624.0V1630.0Q424.9 1634.0 420.9 1634.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="1632.0" class="val" text-anchor="end">3.46×</text>
+<rect x="808" y="1616.0" width="101" height="22" rx="11" fill="#EEF4FA" stroke="#D3E2F0"/>
+<text x="858.7" y="1631.5" style="font-size:12.5px;font-weight:600;fill:#2F5F8A" text-anchor="middle">Task metric</text>
+<text x="50" y="1665.5" class="tick" style="font-size:13px" text-anchor="middle">12</text>
+<circle cx="87" cy="1661.0" r="5" fill="#6250d6"/>
+<text x="100" y="1666.0" class="name">OpenWAM</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1658.2" r="2.1"/><path d="M270.4 1666.5Q270.8 1661.6 273.6 1661.6Q276.6 1661.6 277.2 1666.5Z"/></g><circle cx="269.0" cy="1658.9" r="2.5"/><path d="M264.6 1667.0Q265.0 1662.4 269.0 1662.4Q273.0 1662.4 273.4 1667.0Z"/></g>
+<path d="M290.0 1654.0H394.0Q398.0 1654.0 398.0 1658.0V1664.0Q398.0 1668.0 394.0 1668.0H290.0Z" fill="#6250d6" fill-opacity=".35"/>
+<path d="M290.0 1654.0H389.1Q389.1 1654.0 389.1 1654.0V1668.0Q389.1 1668.0 389.1 1668.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="1666.0" class="val" text-anchor="end">2.54–2.77×</text>
+<rect x="808" y="1650.0" width="101" height="22" rx="11" fill="#EEF4FA" stroke="#D3E2F0"/>
+<text x="858.7" y="1665.5" style="font-size:12.5px;font-weight:600;fill:#2F5F8A" text-anchor="middle">Task metric</text>
+<rect x="28" y="1678" width="944" height="34" rx="6" fill="#FAF6F6"/>
+<text x="50" y="1699.5" class="tick" style="font-size:13px" text-anchor="middle">28</text>
+<circle cx="87" cy="1695.0" r="5" fill="#6250d6"/>
+<text x="100" y="1700.0" class="name">SuperMimic</text>
+<g fill="#867678"><g fill-opacity=".5"><circle cx="273.6" cy="1692.2" r="2.1"/><path d="M270.4 1700.5Q270.8 1695.6 273.6 1695.6Q276.6 1695.6 277.2 1700.5Z"/></g><circle cx="269.0" cy="1692.9" r="2.5"/><path d="M264.6 1701.0Q265.0 1696.4 269.0 1696.4Q273.0 1696.4 273.4 1701.0Z"/></g>
+<path d="M290.0 1688.0H339.9Q343.9 1688.0 343.9 1692.0V1698.0Q343.9 1702.0 339.9 1702.0H290.0Z" fill="#6250d6"/>
+<text x="776" y="1700.0" class="val" text-anchor="end">1.38×</text>
+<rect x="808" y="1684.0" width="101" height="22" rx="11" fill="#F3F0F0" stroke="#E4DCDC"/>
+<text x="858.7" y="1699.5" style="font-size:12.5px;font-weight:600;fill:#4E4244" text-anchor="middle">Statistical</text>
+</g></g>
+<text x="964" y="370" text-anchor="end" class="pg p0" style="opacity:1"><tspan class="leg">5 projects in Embodied AI</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p1" style="opacity:0"><tspan class="leg">4 projects in Image gen</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p2" style="opacity:0"><tspan class="leg">4 projects in Video gen</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p3" style="opacity:0"><tspan class="leg">3 projects in 3D recon</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p4" style="opacity:0"><tspan class="leg">3 projects in Vision</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p5" style="opacity:0"><tspan class="leg">5 projects in MLLM</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p6" style="opacity:0"><tspan class="leg">4 projects in AI for Science</tspan></text>
+<text x="964" y="370" text-anchor="end" class="pg p7" style="opacity:0"><tspan class="leg">3 projects in LLM</tspan></text>
+</svg>

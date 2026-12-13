@@ -1,8 +1,9 @@
 """Draw the candidate replacements for docs/figures/results-overview.svg (README › Results).
 
 growth.svg: projects, domains and hardware platforms over time, in one chart.
-domains.svg: one card per domain with the same number of rows (its top K projects), so the cards line up;
-the full ranked list stays in docs/figures/results-overview.svg behind a <details>.
+leaderboard-pages.svg: the ranked list in a fixed 10-row window that pages through every project.
+domain-pages.svg: one domain per page in a fixed K-row window, with a tab bar showing which domain is on.
+Both pagers are CSS animations, so they play in a GitHub README; the full list stays behind a <details>.
 Project data comes from docs/figures/make_results_overview.py (PROJECTS, DOMAINS, COMMUNITY);
 this file adds only the date each project entered the README and the hardware platforms.
 
@@ -195,69 +196,188 @@ def growth():
     return svg(H, f"{N} projects, {len(doms)} research domains, {len(PLATFORMS)} hardware platforms", desc, o)
 
 
-# ───────────────────────────── one card per domain, K rows each ─────────────────────────────
+# ───────────────────────────── shared by the two pagers ─────────────────────────────
 VALID = {"bitwise": "Bitwise", "stat": "Statistical", "task": "Task metric", "explore": "Exploratory", "manual": "Manual review"}
 CHIP = {"bitwise": ("#FBEAEA", "#E7C2C2", ACCENT), "stat": ("#F3F0F0", "#E4DCDC", INK2),
         "task": ("#EEF4FA", "#D3E2F0", "#2F5F8A"), "explore": ("#FFFFFF", "#D9CFCF", MUTED),
         "manual": ("#F8F1EA", "#E6D5C3", "#7A5634")}
+# Short domain names, as on the README's results card (card-results-en.png).
+SHORT = {"img": "Image gen", "vid": "Video gen", "3d": "3D recon", "cv": "Vision"}
+short = lambda k: SHORT.get(k, DOMAINS[k][1])
+PAD = 36
+X_RANK, X_NAME, X0, PLOT_W, X_VAL, X_CHIP = PAD + 14, PAD + 46, 290, 390, 776, 808
+sx10 = lambda v: X0 + v / 10.0 * PLOT_W
 
 
-def domain_grid(K=3, COLS=2):
-    PAD, GAP = 36, 12
-    CW = (W - 2 * PAD - (COLS - 1) * GAP) / COLS
-    HEAD, RH = 40, 29
-    CH = HEAD + K * RH + 9
-    doms = sorted(DOMS_USED, key=lambda k: -max(hi_of(p[2]) for p in PROJECTS if p[1] == k))
-    rows_n = math.ceil(len(doms) / COLS)
-    TOP = 108
-    H = TOP + rows_n * CH + (rows_n - 1) * GAP + 26
-    chip_w = lambda key: text_w(VALID[key], 12.5) + 18
-    CHW = max(chip_w(k) for k in VALID)
+def paging_css(shifts, wrap, HOLD, MOVE):
+    """Keyframes that hold each page for HOLD s and slide to the next in MOVE s.
+    .pages moves by shifts[j] px; .p{j} is visible while page j is on. After the last page the rows slide
+    on to `wrap`, where a copy of the first page is drawn, so the loop restarts without scrolling back."""
+    P = len(shifts)
+    T = P * (HOLD + MOVE)
+    pct = lambda sec: sec / T * 100
+    kf = [f"{pct(j * (HOLD + MOVE)):.2f}%,{pct(j * (HOLD + MOVE) + HOLD):.2f}%{{transform:translateY({-sh:.1f}px)}}"
+          for j, sh in enumerate(shifts)]
+    css = "@keyframes pg{" + "".join(kf) + f"100%{{transform:translateY({-wrap:.1f}px)}}}}"
+    css += f".pages{{animation:pg {T:.1f}s ease-in-out infinite}}"
+    half = MOVE / 2
+    for j in range(P):
+        on, off = pct(j * (HOLD + MOVE) - half), pct(j * (HOLD + MOVE) + HOLD + half)
+        if j == 0:
+            css += (f"@keyframes p0{{0%,{off:.2f}%{{opacity:1}}{off + .01:.2f}%,{pct(T - half):.2f}%{{opacity:0}}"
+                    f"{pct(T - half) + .01:.2f}%,100%{{opacity:1}}}}")
+        else:
+            css += f"@keyframes p{j}{{0%,{on:.2f}%{{opacity:0}}{on + .01:.2f}%,{off:.2f}%{{opacity:1}}{off + .01:.2f}%,100%{{opacity:0}}}}"
+        css += f".p{j}{{animation:p{j} {T:.1f}s step-end infinite}}"
+    css += "@media (prefers-reduced-motion:reduce){.pages,.pg{animation:none}}"
+    return f"<style>{css}</style>"
+
+
+def page_vis(j):
+    # first frame for renderers without animation: page 0 on, the rest off
+    return f' class="pg p{j}" style="opacity:{1 if j == 0 else 0}"'
+
+
+def table_frame(a, TOP, rows, ROW_H, stripes=True):
+    cols = ns["TEXT"]["en"]["cols"]
+    a(f'<text x="{X_RANK}" y="{TOP - 14}" class="col" text-anchor="middle">{cols[0]}</text>')
+    a(f'<text x="{X_NAME}" y="{TOP - 14}" class="col">{cols[1]}</text>')
+    a(f'<text x="{X_VAL}" y="{TOP - 14}" class="col" text-anchor="end">{cols[2]}</text>')
+    a(f'<text x="{X_CHIP}" y="{TOP - 14}" class="col">{cols[3]}</text>')
+    bottom = TOP + rows * ROW_H
+    for i in range(rows if stripes else 0):
+        if i % 2 == 0:
+            a(f'<rect x="{PAD - 8}" y="{TOP + i * ROW_H}" width="{W - 2 * PAD + 16}" height="{ROW_H}" rx="6" fill="{STRIPE}"/>')
+    for v in (0, 2, 4, 6, 8, 10):
+        a(f'<line x1="{sx10(v):.1f}" y1="{TOP}" x2="{sx10(v):.1f}" y2="{bottom}" stroke="{GRID}"/>')
+        a(f'<text x="{sx10(v):.1f}" y="{bottom + 18}" class="tick" text-anchor="middle">{v}×</text>')
+    a(f'<line x1="{sx10(1):.1f}" y1="{TOP - 6}" x2="{sx10(1):.1f}" y2="{bottom}" stroke="{ACCENT}" stroke-dasharray="3 3"/>')
+    a(f'<text x="{sx10(1) + 5:.1f}" y="{TOP - 14}" class="tick" style="fill:{ACCENT}">1× baseline</text>')
+    return bottom
+
+
+def project_row(a, rank, proj, cy, BAR_H=14):
+    name, d, v, label, est, val = proj
+    color = DOMAINS[d][0]
+    a(f'<text x="{X_RANK}" y="{cy + 4.5:.1f}" class="tick" style="font-size:13px" text-anchor="middle">{rank}</text>')
+    a(f'<circle cx="{X_NAME + 5}" cy="{cy:.1f}" r="5" fill="{color}"/>')
+    a(f'<text x="{X_NAME + 18}" y="{cy + 5:.1f}" class="name">{esc(name)}</text>')
+    if name in COMMUNITY:
+        a(people(X0 - 26, cy, MUTED))
+    lo, hi = lo_of(v), hi_of(v)
+    if hi > lo:
+        a(f'<path d="{bar_path(X0, cy - BAR_H / 2, sx10(hi), BAR_H)}" fill="{color}" fill-opacity=".35"/>')
+    a(f'<path d="{bar_path(X0, cy - BAR_H / 2, sx10(lo), BAR_H, 0 if hi > lo else 4)}" fill="{color}"/>')
+    a(f'<text x="{X_VAL}" y="{cy + 5:.1f}" class="val" text-anchor="end">{"≈" if est else ""}{label}</text>')
+    fill, stroke, ink = CHIP[val]
+    cw = len(VALID[val]) * 7.4 + 20
+    dash = ' stroke-dasharray="3 2"' if val == "explore" else ""
+    a(f'<rect x="{X_CHIP}" y="{cy - 11:.1f}" width="{cw:.0f}" height="22" rx="11" fill="{fill}" stroke="{stroke}"{dash}/>')
+    a(f'<text x="{X_CHIP + cw / 2:.1f}" y="{cy + 4.5:.1f}" style="font-size:12.5px;font-weight:600;fill:{ink}" text-anchor="middle">{VALID[val]}</text>')
+
+
+def community_key(a, x, y):
+    a(people(x, y - 5, MUTED))
+    a(f'<text x="{x + 20}" y="{y}" class="leg">community case</text>')
+
+
+def rows_desc():
+    return "; ".join(f"{i + 1}. {p[0]} ({DOMAINS[p[1]][1]}) {p[3]}, {VALID[p[5]]}"
+                     f"{', community case' if p[0] in COMMUNITY else ''}" for i, p in enumerate(PROJECTS))
+
+
+# ───────────────────────────── 甲: ranked list, 10-row window ─────────────────────────────
+def leaderboard_pages(WIN=10, HOLD=4.5, MOVE=0.8):
+    ROW_H = 32
+    TOP = 186
+    tw = lambda label: text_w(label, 13)
     o = []
     a = o.append
     a(f'<text x="{PAD}" y="56" class="title">Speedup over each project\'s own baseline</text>')
-    sub = f"{N} projects · {len(doms)} research domains · top {K} of each domain"
+    a(f'<text x="{PAD}" y="84" class="sub">{N} projects · {len(DOMS_USED)} research domains · higher is faster</text>')
+    x, y = PAD, 122
+    for k in DOMS_USED:
+        color, en = DOMAINS[k][0], short(k)
+        a(f'<rect x="{x:.1f}" y="{y - 11}" width="12" height="12" rx="3" fill="{color}"/>')
+        a(f'<text x="{x + 18:.1f}" y="{y}" class="leg">{en}</text>')
+        x += 18 + tw(en) + 24
+    community_key(a, W - PAD - 128, y)
+    bottom = table_frame(a, TOP, WIN, ROW_H)
+    P0 = math.ceil(N / WIN)
+    offs = sorted({round(i * (N - WIN) / (P0 - 1)) for i in range(P0)}) if P0 > 1 else [0]
+    defs = f'<clipPath id="win"><rect x="0" y="{TOP}" width="{W}" height="{WIN * ROW_H}"/></clipPath>'
+    defs += paging_css([off * ROW_H for off in offs], N * ROW_H, HOLD, MOVE)
+    a('<g clip-path="url(#win)"><g class="pages">')
+    for i, proj in enumerate(PROJECTS + PROJECTS[:WIN]):  # the first page again, for the loop
+        project_row(a, i % N + 1, proj, TOP + i * ROW_H + ROW_H / 2)
+    a('</g></g>')
+    yb = bottom + 18
+    for j, off in enumerate(offs):
+        a(f'<text x="{W - PAD}" y="{yb}" text-anchor="end"{page_vis(j)}>'
+          f'<tspan class="leg">{off + 1}–{off + WIN} of {N}</tspan></text>')
+        dx = W - PAD - 92 - (len(offs) - 1 - j) * 14
+        a(f'<circle cx="{dx}" cy="{yb - 4.5}" r="4" fill="{GRAY_BAR}"/>')
+        a(f'<circle cx="{dx}" cy="{yb - 4.5}" r="4" fill="{INK2}"{page_vis(j)}/>')
+    H = bottom + 44
+    return svg(H, "Speedup over each project's own baseline", rows_desc(), o, defs)
+
+
+# ───────────────────────────── 乙: one domain per page, tab bar ─────────────────────────────
+def domain_pages(HOLD=4.0, MOVE=0.7):
+    ROW_H = 34
+    doms = sorted(DOMS_USED, key=lambda k: -max(hi_of(p[2]) for p in PROJECTS if p[1] == k))
+    K = max(sum(p[1] == k for p in PROJECTS) for k in doms)  # window = the largest domain
+    rank = {p[0]: i + 1 for i, p in enumerate(PROJECTS)}
+    o = []
+    a = o.append
+    a(f'<text x="{PAD}" y="56" class="title">Speedup over each project\'s own baseline</text>')
+    sub = f"{N} projects · {len(doms)} research domains · # = rank among all {N}"
     a(f'<text x="{PAD}" y="84" class="sub">{sub}</text>')
-    lx = PAD + text_w(sub, 15) + 26
-    a(people(lx, 79, MUTED))
-    a(f'<text x="{lx + 20:.1f}" y="84" class="leg">community case</text>')
-    for n, k in enumerate(doms):
-        x0 = PAD + (n % COLS) * (CW + GAP)
-        y0 = TOP + (n // COLS) * (CH + GAP)
-        color, name = DOMAINS[k][0], DOMAINS[k][1]
+    community_key(a, W - PAD - 128, 84)
+    # tab bar: every domain, the one on the page highlighted
+    TY, TH = 104, 32
+    widths = [text_w(short(k), 13.5) + 46 for k in doms]
+    gap = min(max((W - 2 * PAD - sum(widths)) / (len(doms) - 1), 8), 16)
+    x = PAD
+    tabs = []
+    for j, (k, w) in enumerate(zip(doms, widths)):
+        color, en = DOMAINS[k][0], short(k)
+        if x > PAD and x + w > W - PAD:  # wrap
+            x, TY = PAD, TY + TH + 10
+        a(f'<rect x="{x:.1f}" y="{TY}" width="{w:.1f}" height="{TH}" rx="{TH / 2}" fill="{SURFACE}" stroke="{BORDER}"/>')
+        a(f'<circle cx="{x + 16:.1f}" cy="{TY + TH / 2}" r="5" fill="{color}"/>')
+        a(f'<text x="{x + 28:.1f}" y="{TY + TH / 2 + 5}" class="leg" style="fill:{MUTED}">{en}</text>')
+        tabs.append(f'<g{page_vis(j)}><rect x="{x:.1f}" y="{TY}" width="{w:.1f}" height="{TH}" rx="{TH / 2}" fill="{STRIPE}" stroke="{color}" stroke-width="2"/>'
+                    f'<circle cx="{x + 16:.1f}" cy="{TY + TH / 2}" r="5" fill="{color}"/>'
+                    f'<text x="{x + 28:.1f}" y="{TY + TH / 2 + 5}" class="leg" style="fill:{INK};font-weight:700">{en}</text></g>')
+        x += w + gap
+    o.extend(tabs)
+    TOP = TY + TH + 46
+    bottom = table_frame(a, TOP, K, ROW_H, stripes=False)
+    defs = f'<clipPath id="win"><rect x="0" y="{TOP}" width="{W}" height="{K * ROW_H}"/></clipPath>'
+    defs += paging_css([j * K * ROW_H for j in range(len(doms))], len(doms) * K * ROW_H, HOLD, MOVE)
+    a('<g clip-path="url(#win)"><g class="pages">')
+    for j, k in enumerate(doms + doms[:1]):  # the first domain again, for the loop
         ps = [p for p in PROJECTS if p[1] == k]
-        a(f'<rect x="{x0:.1f}" y="{y0}" width="{CW:.1f}" height="{CH}" rx="12" fill="{SURFACE}" stroke="{BORDER}"/>')
-        a(f'<rect x="{x0 + 16:.1f}" y="{y0 + 14}" width="12" height="12" rx="3" fill="{color}"/>')
-        a(f'<text x="{x0 + 36:.1f}" y="{y0 + 25}" class="name">{name}</text>')
-        a(f'<text x="{x0 + CW - 16:.1f}" y="{y0 + 25}" class="dom" text-anchor="end">{len(ps)} projects</text>')
-        a(f'<line x1="{x0 + 16:.1f}" y1="{y0 + HEAD - 4}" x2="{x0 + CW - 16:.1f}" y2="{y0 + HEAD - 4}" stroke="{GRID}"/>')
-        x_chip_r = x0 + CW - 16
-        x_val = x_chip_r - CHW - 12
-        bx0, bx1 = x0 + 184, x_val - 80
-        for i, (pname, _d, v, label, est, val) in enumerate(ps[:K]):
-            cy = y0 + HEAD + i * RH + RH / 2
-            a(f'<text x="{x0 + 16:.1f}" y="{cy + 5:.1f}" class="lab" style="font-weight:600">{esc(pname)}</text>')
-            if pname in COMMUNITY:
-                a(people(bx0 - 24, cy, MUTED))
-            lo, hi = lo_of(v), hi_of(v)
-            sx = lambda t: bx0 + t / 10 * (bx1 - bx0)
-            if hi > lo:
-                a(f'<path d="{bar_path(bx0, cy - 5, sx(hi), 10, 3)}" fill="{color}" fill-opacity=".35"/>')
-            a(f'<path d="{bar_path(bx0, cy - 5, sx(lo), 10, 0 if hi > lo else 3)}" fill="{color}"/>')
-            a(f'<text x="{x_val:.1f}" y="{cy + 5:.1f}" class="labb" text-anchor="end">{"≈" if est else ""}{label}</text>')
-            fill, stroke, ink = CHIP[val]
-            cw = chip_w(val)
-            dash = ' stroke-dasharray="3 2"' if val == "explore" else ""
-            a(f'<rect x="{x_chip_r - cw:.1f}" y="{cy - 10:.1f}" width="{cw:.1f}" height="20" rx="10" fill="{fill}" stroke="{stroke}"{dash}/>')
-            a(f'<text x="{x_chip_r - cw / 2:.1f}" y="{cy + 4.3:.1f}" text-anchor="middle" style="font-size:12.5px;font-weight:600;fill:{ink}">{VALID[val]}</text>')
-    desc = "; ".join(f"{DOMAINS[k][1]} ({sum(p[1] == k for p in PROJECTS)} projects): "
-                     + ", ".join(f"{p[0]} {p[3]} {VALID[p[5]]}" for p in [q for q in PROJECTS if q[1] == k][:K]) for k in doms)
-    return svg(H, "Speedup over each project's own baseline, top projects per domain", desc, o)
+        for i, proj in enumerate(ps):
+            y = TOP + (j * K + i) * ROW_H
+            if i % 2 == 0:  # stripes travel with the rows, so a short page has no empty stripe
+                a(f'<rect x="{PAD - 8}" y="{y}" width="{W - 2 * PAD + 16}" height="{ROW_H}" rx="6" fill="{STRIPE}"/>')
+            project_row(a, rank[proj[0]], proj, y + ROW_H / 2)
+    a('</g></g>')
+    yb = bottom + 18
+    for j, k in enumerate(doms):
+        n = sum(p[1] == k for p in PROJECTS)
+        a(f'<text x="{W - PAD}" y="{yb}" text-anchor="end"{page_vis(j)}><tspan class="leg">{n} projects in {short(k)}</tspan></text>')
+    H = bottom + 44
+    desc = "; ".join(f"{DOMAINS[k][1]}: " + ", ".join(f"#{rank[p[0]]} {p[0]} {p[3]} {VALID[p[5]]}" for p in PROJECTS if p[1] == k) for k in doms)
+    return svg(H, "Speedup over each project's own baseline, by domain", desc, o, defs)
 
 
 OUT = {
     "growth.svg": growth,
-    "domains.svg": domain_grid,
+    "leaderboard-pages.svg": leaderboard_pages,
+    "domain-pages.svg": domain_pages,
 }
 if __name__ == "__main__":
     (HERE / "figures").mkdir(exist_ok=True)
