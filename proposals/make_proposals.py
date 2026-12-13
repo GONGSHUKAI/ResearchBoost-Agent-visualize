@@ -55,6 +55,8 @@ CSS = (
     f".val{{font-size:15.5px;font-weight:700;fill:{INK};font-variant-numeric:tabular-nums}}"
     f".leg{{font-size:13px;fill:{INK2}}}.tick{{font-size:12px;fill:{MUTED};font-variant-numeric:tabular-nums}}"
     f".foot{{font-size:12.5px;fill:{MUTED}}}"
+    f".axis{{font-size:13px;font-weight:600;fill:{MUTED};letter-spacing:.01em}}"
+    f".chip{{font-size:13.5px;font-weight:600;fill:{INK2}}}"
     f".kpi{{font-size:34px;font-weight:800;fill:{INK};font-variant-numeric:tabular-nums}}"
     f".kpil{{font-size:13.5px;fill:{MUTED}}}"
     f".lab{{font-size:14px;fill:{INK}}}.labb{{font-size:14px;font-weight:700;fill:{INK};font-variant-numeric:tabular-nums}}"
@@ -94,106 +96,157 @@ def text_w(s, size=14.0):
     return w * size
 
 
-# Stacking order of the domain bands, bottom to top: adjacent pairs pass the dataviz palette validator
-# (CVD and normal-vision separation). A new domain goes on top; re-run the validator on the new order.
+# Stacking order of the domain bands, bottom to top, and their colours. The order matters: adjacent pairs pass
+# the dataviz palette validator (CVD and normal-vision separation). A new domain goes on top; re-run the validator.
 STACK = ["mllm", "img", "llm", "vid", "emb", "sci", "3d", "cv"]
+PALETTE = {"mllm": "#62bb78", "img": "#c06240", "llm": "#467cc0", "vid": "#deaf56",
+           "emb": "#7b62b8", "sci": "#e695b4", "3d": "#9c4246", "cv": "#4cb3d4"}
+for _k, _c in PALETTE.items():
+    DOMAINS[_k] = (_c, *DOMAINS[_k][1:])
 
 
 # ───────────────────────────── growth: projects + domains + platforms ─────────────────────────────
-def growth():
+def growth(RAMP=2.4, R_END=7):
     PAD = 36
-    X0, X1 = 64, W - PAD - 176
+    X0, X1 = 88, W - PAD - 190
     d0, d1 = min(ADDED.values()), max(ADDED.values()) + dt.timedelta(days=2)
     span = (d1 - d0).days
     sx = lambda d: X0 + (d - d0).days / span * (X1 - X0)
-    CT, CB = 214, 494
+    sxf = lambda t: X0 + t / span * (X1 - X0)  # t in days since d0
+    CT, CB = 196, 466
     ymax = math.ceil((N + 6) / 10) * 10
     sy = lambda v: CB - v / ymax * (CB - CT)
-    days = [d0 + dt.timedelta(days=i) for i in range(span + 1)]
     doms = [k for k in STACK if k in DOMS_USED] + [k for k in DOMS_USED if k not in STACK]
-    first = {k: min(ADDED[p[0]] for p in PROJECTS if p[1] == k) for k in doms}
-    cnt = {k: [sum(1 for p in PROJECTS if p[1] == k and ADDED[p[0]] <= d) for d in days] for k in doms}
-    H = CB + 56
+    dates = sorted(set(ADDED.values()))
+    ts = [(d - d0).days for d in dates]
+    # each date's step is an S-curve over a window centred on it; windows never overlap, and every boundary
+    # uses the same windows, so the bands never cross
+    half = []
+    for j, t in enumerate(ts):
+        gaps = [RAMP / 2]
+        if j:
+            gaps.append((t - ts[j - 1]) / 2)
+        if j + 1 < len(ts):
+            gaps.append((ts[j + 1] - t) / 2)
+        gaps.append(span - t)
+        half.append(min(gaps))
+    cnt = {k: [sum(1 for p in PROJECTS if p[1] == k and ADDED[p[0]] <= d) for d in dates] for k in doms}
+    cum, run = [], [0] * len(dates)
+    for k in doms:
+        cum.append(run)
+        run = [r + c for r, c in zip(run, cnt[k])]
+    cum.append(run)  # cum[i] = lower boundary of band i, cum[i + 1] its upper boundary
+
+    def segs(vals, j0):
+        """Boundary from date j0 to the right edge, as (kind, points) pieces in screen space."""
+        out = []
+        x = sxf(ts[j0] - half[j0]) if j0 else X0
+        y = sy(vals[j0 - 1] if j0 else vals[0])
+        start = (x, y)
+        for j in range(max(j0, 1), len(ts)):
+            if vals[j] == vals[j - 1]:
+                continue
+            xa, xm, xb = sxf(ts[j] - half[j]), sxf(ts[j]), sxf(ts[j] + half[j])
+            ya, yb = sy(vals[j - 1]), sy(vals[j])
+            out.append(("L", [(xa, ya)]))
+            out.append(("C", [(xm, ya), (xm, yb), (xb, yb)]))
+        out.append(("L", [(X1, sy(vals[-1]))]))
+        return start, out
+
+    def d_fwd(start, out):
+        s = ""
+        for kind, pts in out:
+            s += kind + " ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+        return s
+
+    def d_rev(start, out):
+        # walk the same pieces backwards, ending at `start`
+        nodes = [start] + [pts[-1] for _k, pts in out]
+        s = ""
+        for i in range(len(out) - 1, -1, -1):
+            kind, pts = out[i]
+            prev = nodes[i]
+            if kind == "L":
+                s += f"L{prev[0]:.1f} {prev[1]:.1f}"
+            else:
+                (c1, c2, _e) = pts
+                s += f"C{c2[0]:.1f} {c2[1]:.1f} {c1[0]:.1f} {c1[1]:.1f} {prev[0]:.1f} {prev[1]:.1f}"
+        return s
+
+    H = CB + 52
     o = []
     a = o.append
-    a(f'<text x="{PAD}" y="56" class="title">{N} projects · {len(doms)} research domains · {len(PLATFORMS)} hardware platforms</text>')
+    title = "Projects, Research Domains and Hardware Platforms supported by RBA"
+    tsize = 26 if text_w(title, 26) < W - 2 * PAD else 23
+    a(f'<text x="{PAD}" y="56" class="title" style="font-size:{tsize}px">{title}</text>')
     a(f'<text x="{PAD}" y="84" class="sub">Growth since the open-source release on {d0:%b %-d} · as of {max(ADDED.values()):%b %-d, %Y}</text>')
-    # how to read it
-    kx, ky = PAD, 122
-    a(f'<rect x="{kx}" y="{ky - 12}" width="14" height="14" rx="2" fill="{INK2}"/>')
-    a(f'<text x="{kx + 22}" y="{ky}" class="leg">height = number of projects</text>')
-    kx += 22 + text_w("height = number of projects", 13) + 30
-    for j, k in enumerate(("mllm", "img", "llm")):
-        a(f'<rect x="{kx}" y="{ky - 12 + j * 5}" width="14" height="4" fill="{DOMAINS[k][0]}"/>')
-    a(f'<text x="{kx + 22}" y="{ky}" class="leg">one band per research domain, starting at its first project</text>')
-    kx += 22 + text_w("one band per research domain, starting at its first project", 13) + 30
-    a(f'<path d="M{kx + 2} {ky - 13}V{ky + 2}M{kx + 2} {ky - 13}L{kx + 13} {ky - 9}L{kx + 2} {ky - 5}Z" fill="{INK}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
-    a(f'<text x="{kx + 22}" y="{ky}" class="leg">new hardware platform</text>')
-    # grid
+    # grid and y axis
     for v in range(0, ymax + 1, 10):
         a(f'<line x1="{X0}" y1="{sy(v):.1f}" x2="{X1}" y2="{sy(v):.1f}" stroke="{GRID}"/>')
-        a(f'<text x="{X0 - 10}" y="{sy(v) + 4:.1f}" class="tick" text-anchor="end">{v}</text>')
-    # bands
-    lower = [0] * len(days)
+        a(f'<text x="{X0 - 12}" y="{sy(v) + 4:.1f}" class="tick" text-anchor="end">{v}</text>')
+    yc = (CT + CB) / 2
+    a(f'<text x="{PAD + 6}" y="{yc:.1f}" class="axis" text-anchor="middle" transform="rotate(-90 {PAD + 6} {yc:.1f})"># of Projects</text>')
+    # bands, clipped so the far end of the stack has a rounded top corner
+    top_start, top_segs = segs(cum[-1], 0)
+    tx, ty = X1, sy(cum[-1][-1])
+    clip_top = d_fwd(top_start, top_segs).rsplit("L", 1)[0]
+    clip = (f"M{X0} {CB}L{X0} {top_start[1]:.1f}" + clip_top
+            + f"L{tx - R_END} {ty:.1f}Q{tx} {ty:.1f} {tx} {ty + R_END:.1f}L{tx} {CB}Z")
+    defs = f'<clipPath id="stack"><path d="{clip}"/></clipPath>'
+    a('<g clip-path="url(#stack)">')
     ends = []
-    for k in doms:
-        upper = [l + c for l, c in zip(lower, cnt[k])]
-        pts_u, pts_l = [], []
-        for i, d in enumerate(days):
-            x = sx(d)
-            if i:
-                pts_u.append((x, upper[i - 1]))
-                pts_l.append((x, lower[i - 1]))
-            pts_u.append((x, upper[i]))
-            pts_l.append((x, lower[i]))
-        pts_u.append((X1, upper[-1]))
-        pts_l.append((X1, lower[-1]))
-        path = "M" + " L".join(f"{x:.1f} {sy(v):.1f}" for x, v in pts_u) + " L" + " L".join(f"{x:.1f} {sy(v):.1f}" for x, v in reversed(pts_l)) + "Z"
-        a(f'<path d="{path}" fill="{DOMAINS[k][0]}" stroke="{SURFACE}" stroke-width="1.5" stroke-linejoin="round"/>')
-        ends.append([k, (sy(upper[-1]) + sy(lower[-1])) / 2])
-        lower = upper
-    a(f'<line x1="{X0}" y1="{CB}" x2="{X1}" y2="{CB}" stroke="{MUTED}"/>')
-    # a marker where each domain starts
-    lower = [0] * len(days)
-    for k in doms:
-        i = days.index(first[k])
-        base = lower[i]
-        a(f'<circle cx="{sx(first[k]):.1f}" cy="{sy(base + cnt[k][i] / 2):.1f}" r="5" fill="{DOMAINS[k][0]}" stroke="{SURFACE}" stroke-width="2"/>')
-        lower = [l + c for l, c in zip(lower, cnt[k])]
+    for i, k in enumerate(doms):
+        lo, hi = cum[i], cum[i + 1]
+        j0 = next(j for j in range(len(dates)) if hi[j] > lo[j])
+        s_hi, p_hi = segs(hi, j0)
+        s_lo, p_lo = segs(lo, j0)
+        d = f"M{s_hi[0]:.1f} {s_hi[1]:.1f}" + d_fwd(s_hi, p_hi) + f"L{X1} {sy(lo[-1]):.1f}" + d_rev(s_lo, p_lo) + "Z"
+        a(f'<path d="{d}" fill="{DOMAINS[k][0]}" stroke="{SURFACE}" stroke-width="2" stroke-linejoin="round"/>')
+        ends.append([k, (sy(hi[-1]) + sy(lo[-1])) / 2])
+    a('</g>')
+    a(f'<line x1="{X0}" y1="{CB}" x2="{X1}" y2="{CB}" stroke="{GRAY_BAR}" stroke-width="1.5" stroke-linecap="round"/>')
     # right-hand labels, pushed apart where bands are thin
-    GAP = 18
+    GAP = 19
     ends.sort(key=lambda e: e[1])
     for j in range(1, len(ends)):
         ends[j][1] = max(ends[j][1], ends[j - 1][1] + GAP)
-    over = ends[-1][1] - (CB - 6)
+    over = ends[-1][1] - (CB - 8)
     if over > 0:
         for e in ends:
             e[1] -= over
         for j in range(len(ends) - 2, -1, -1):
             ends[j][1] = min(ends[j][1], ends[j + 1][1] - GAP)
     total = {k: cnt[k][-1] for k in doms}
+    LX = X1 + 16
+    a(f'<text x="{LX}" y="{ends[0][1] - 26:.1f}" class="axis">Research Domain Band</text>')
     for k, y in ends:
-        a(f'<text x="{X1 + 12}" y="{y + 5:.1f}"><tspan class="labb">{total[k]}</tspan><tspan class="lab" dx="7">{DOMAINS[k][1]}</tspan></text>')
-    # hardware platforms: a pennant on a dashed line at the first project on each
-    labs = []
+        a(f'<rect x="{LX}" y="{y - 5:.1f}" width="10" height="10" rx="3" fill="{DOMAINS[k][0]}"/>')
+        a(f'<text x="{LX + 18}" y="{y + 5:.1f}"><tspan class="labb">{total[k]}</tspan><tspan class="lab" dx="7">{DOMAINS[k][1]}</tspan></text>')
+    # hardware platforms: a pin chip above the chart, a dashed line down to the date
+    CY = 146  # chip centre
+    a(f'<text x="{PAD}" y="{CY - 24}" class="axis">Hardware Platform Support</text>')
+    tot = cum[-1]
     xs = [sx(d) for _lab, d in PLATFORMS]
     for j, (lab, d) in enumerate(PLATFORMS):
         x = xs[j]
-        a(f'<line x1="{x:.1f}" y1="{CT - 30}" x2="{x:.1f}" y2="{CB}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="3 3"/>')
-        a(f'<path d="M{x:.1f} {CT - 40}L{x + 12:.1f} {CT - 35}L{x:.1f} {CT - 30}Z" fill="{INK}"/>')
-        # label to the right of its line, unless that runs into the next platform or off the card
-        right = x + 16 + text_w(lab, 14) < min(W - PAD, xs[j + 1] - 8 if j + 1 < len(xs) else W)
-        tx = x + 16 if right else x - 6
-        labs.append(f'<text x="{tx:.1f}" y="{CT - 30}" class="labb" text-anchor="{"start" if right else "end"}">{lab}</text>')
-    o.extend(labs)
-    ticks = [d0] + [d for d in days if d.day in (1, 15) and (d - d0).days > 4]
+        tw = text_w(lab, 13.5)
+        right = x + 10 + tw + 12 < min(W - PAD, xs[j + 1] - 14 if j + 1 < len(xs) else W)
+        rx0, rx1 = (x - 13, x + 10 + tw + 13) if right else (x - 10 - tw - 13, x + 13)
+        vtop = max(v for dd, v in zip(dates, tot) if dd <= d)  # stack height on that date
+        ytop = sy(vtop)
+        a(f'<line x1="{x:.1f}" y1="{CY + 12}" x2="{x:.1f}" y2="{ytop - 4:.1f}" stroke="{MUTED}" stroke-width="1.3" stroke-dasharray="1 4" stroke-linecap="round"/>')
+        if x > X0 + 1:
+            a(f'<line x1="{x:.1f}" y1="{ytop + 4:.1f}" x2="{x:.1f}" y2="{CB - 3}" stroke="{SURFACE}" stroke-opacity=".9" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>')
+        a(f'<rect x="{rx0:.1f}" y="{CY - 12}" width="{rx1 - rx0:.1f}" height="24" rx="12" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.2"/>')
+        a(f'<circle cx="{x:.1f}" cy="{CY}" r="4" fill="{INK2}"/>')
+        a(f'<text x="{x + 10 if right else x - 10:.1f}" y="{CY + 4.5}" class="chip" text-anchor="{"start" if right else "end"}">{lab}</text>')
+    ticks = [d0] + [d0 + dt.timedelta(days=i) for i in range(5, span + 1) if (d0 + dt.timedelta(days=i)).day in (1, 15)]
     for d in ticks:
-        a(f'<line x1="{sx(d):.1f}" y1="{CB}" x2="{sx(d):.1f}" y2="{CB + 5}" stroke="{MUTED}"/>')
-        a(f'<text x="{sx(d):.1f}" y="{CB + 21}" class="tick" text-anchor="middle">{d:%b %-d}</text>')
+        a(f'<text x="{sx(d):.1f}" y="{CB + 24}" class="tick" text-anchor="middle">{d:%b %-d}</text>')
     desc = (f"{N} projects as of {max(ADDED.values()):%b %-d}, stacked by domain: "
-            + ", ".join(f"{DOMAINS[k][1]} {total[k]} (first {first[k]:%b %-d})" for k in doms)
+            + ", ".join(f"{DOMAINS[k][1]} {total[k]}" for k in doms)
             + ". Hardware platforms: " + ", ".join(f"{lab} from {d:%b %-d}" for lab, d in PLATFORMS))
-    return svg(H, f"{N} projects, {len(doms)} research domains, {len(PLATFORMS)} hardware platforms", desc, o)
+    return svg(H, title, desc, o, defs)
 
 
 # ───────────────────────────── shared by the two pagers ─────────────────────────────

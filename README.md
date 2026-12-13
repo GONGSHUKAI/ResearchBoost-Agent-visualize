@@ -1,10 +1,10 @@
-# README · Results 图改版方案（第四版）
+# README · Results 图改版方案（第五版）
 
 范围：只改 main 分支 README 里 Results 开头的图。合进新 case 时图的高度不变。
 
 ## 1 · 增长图
 
-高度 = 项目数，每种颜色是一个领域，黑色小旗 = 新支持的硬件平台。
+纵轴是项目数，每条色带是一个领域，上方标签是新支持的硬件平台。新配色同时用在下面两个排行榜里。
 
 <img src="proposals/figures/growth.svg" width="100%">
 
