@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="184" viewBox="0 0 400 184" role="img" aria-label="Faster-VGGT: 2.19× on VGGT-1B fine-tuning, statistical validation">
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.d{font-size:18px;font-weight:600;fill:#867678}.h{font-size:17px;fill:#867678}.t{font-weight:700;fill:#241B1C}.w{font-size:18.5px;fill:#4E4244}.s{font-size:31px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.c{font-size:16px;font-weight:600}.a{font-size:20px;fill:#867678}</style></defs>
+<rect x="1" y="1" width="398" height="182" rx="16" fill="#FFFFFF" stroke="#EEE4E4" stroke-width="2"/>
+<circle cx="30" cy="33" r="6" fill="#9c4246"/>
+<text x="44" y="39" class="d">3D recon</text>
+<g transform="translate(357 33) scale(1.4)"><g fill="#867678"><g fill-opacity=".5"><circle cx="9.6" cy="-2.8" r="2.1"/><path d="M6.4 5.5Q6.8 0.6 9.6 0.6Q12.6 0.6 13.2 5.5Z"/></g><circle cx="5.0" cy="-2.1" r="2.5"/><path d="M0.6 6.0Q1.0 1.4 5.0 1.4Q9.0 1.4 9.4 6.0Z"/></g></g>
+<text x="350" y="39" class="h" text-anchor="end">@SuperFCR</text>
+<text x="24" y="82" class="t" style="font-size:28.0px">Faster-VGGT</text>
+<text x="376" y="80" class="a" text-anchor="end">↗</text>
+<text x="24" y="112" class="w">VGGT-1B fine-tuning</text>
+<text x="24" y="158" class="s">2.19×</text>
+<rect x="270.8" y="132" width="105.2" height="30" rx="15" fill="#F3F0F0" stroke="#E4DCDC" stroke-width="1.5"/>
+<text x="323.4" y="152.5" class="c" fill="#4E4244" text-anchor="middle">Statistical</text>
+</svg>

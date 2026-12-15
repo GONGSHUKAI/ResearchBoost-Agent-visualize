@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="184" viewBox="0 0 400 184" role="img" aria-label="Faster-FermiNet: 1.25× on All-electron training · KFAC, bitwise validation">
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.d{font-size:18px;font-weight:600;fill:#867678}.h{font-size:17px;fill:#867678}.t{font-weight:700;fill:#241B1C}.w{font-size:18.5px;fill:#4E4244}.s{font-size:31px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.c{font-size:16px;font-weight:600}.a{font-size:20px;fill:#867678}</style></defs>
+<rect x="1" y="1" width="398" height="182" rx="16" fill="#FFFFFF" stroke="#EEE4E4" stroke-width="2"/>
+<circle cx="30" cy="33" r="6" fill="#e695b4"/>
+<text x="44" y="39" class="d">AI for Science</text>
+<g transform="translate(357 33) scale(1.4)"><g fill="#867678"><g fill-opacity=".5"><circle cx="9.6" cy="-2.8" r="2.1"/><path d="M6.4 5.5Q6.8 0.6 9.6 0.6Q12.6 0.6 13.2 5.5Z"/></g><circle cx="5.0" cy="-2.1" r="2.5"/><path d="M0.6 6.0Q1.0 1.4 5.0 1.4Q9.0 1.4 9.4 6.0Z"/></g></g>
+<text x="350" y="39" class="h" text-anchor="end">@sen-ye</text>
+<text x="24" y="82" class="t" style="font-size:28.0px">Faster-FermiNet</text>
+<text x="376" y="80" class="a" text-anchor="end">↗</text>
+<text x="24" y="112" class="w">All-electron training · KFAC</text>
+<text x="24" y="158" class="s">1.25×</text>
+<rect x="291.4" y="132" width="84.6" height="30" rx="15" fill="#FBEAEA" stroke="#E7C2C2" stroke-width="1.5"/>
+<text x="333.7" y="152.5" class="c" fill="#8C0000" text-anchor="middle">Bitwise</text>
+</svg>

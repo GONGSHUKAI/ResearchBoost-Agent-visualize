@@ -1,15 +1,16 @@
 """Draw the candidate replacements for docs/figures/results-overview.svg (README › Results).
 
-growth.svg: projects, domains and hardware platforms over time, in one chart.
+figures/gallery/*.svg: one card per repository (domain, contributor, workload, speedup, validation);
+    the README shows them three to a row, each linked to its repository, the first nine by speedup
+    and the rest behind one <details>.
 leaderboard-pages.svg: the ranked list in a fixed 10-row window that pages through every project.
 domain-pages.svg: one domain per page in a fixed K-row window, with a tab bar showing which domain is on.
-Both pagers are CSS animations, so they play in a GitHub README; the full list stays behind a <details>.
+Both pagers are CSS animations, so they play in a GitHub README.
 Project data comes from docs/figures/make_results_overview.py (PROJECTS, DOMAINS, COMMUNITY);
-this file adds only the date each project entered the README and the hardware platforms.
+this file adds each project's repository and a one-line workload (REPOS).
 
     python3 proposals/make_proposals.py
 """
-import datetime as dt
 import math
 import re
 from pathlib import Path
@@ -24,24 +25,6 @@ INK, INK2, MUTED, ACCENT, GRAY_BAR = ns["INK"], ns["INK2"], ns["MUTED"], ns["ACC
 GRID, STRIPE, SURFACE, BORDER, FONT, W = ns["GRID"], ns["STRIPE"], ns["SURFACE"], ns["BORDER"], ns["FONT"], ns["W"]
 bar_path, hatch, people = ns["bar_path"], ns["hatch"], ns["people"]
 
-D = dt.date
-# Date each project first appeared in README.md (git log -S on its link); the first four shipped with the release.
-ADDED = {
-    "RAE": D(2026, 10, 19), "LLaVA": D(2026, 10, 19), "Self-Forcing": D(2026, 10, 19), "DMD2": D(2026, 10, 19),
-    "Motus": D(2026, 10, 26), "RoboTwin": D(2026, 10, 26), "FastWAM": D(2026, 10, 26), "YOCO": D(2026, 10, 26),
-    "R3": D(2026, 10, 26), "BAGEL": D(2026, 10, 26), "JiT": D(2026, 10, 26), "NanoChat": D(2026, 10, 26),
-    "LLM2Vec": D(2026, 10, 29), "MiniMax-H3": D(2026, 10, 30), "ProteinMPNN": D(2026, 11, 1),
-    "OpenWAM": D(2026, 11, 5), "FermiNet": D(2026, 11, 6), "PIDG (module)": D(2026, 11, 7),
-    "3DGS": D(2026, 11, 7), "Protenix": D(2026, 11, 7), "LLaVA-OneVision-2": D(2026, 11, 9),
-    "Wan2.2-VSA": D(2026, 11, 24), "SANA-WM": D(2026, 11, 24), "VGGT": D(2026, 11, 24),
-    "G-STAR": D(2026, 11, 25), "SuperMimic": D(2026, 11, 25), "State": D(2026, 11, 26),
-    "MetaQuery": D(2026, 11, 29), "RF-DETR-Seg": D(2026, 11, 30), "CoTracker3": D(2026, 11, 30),
-    "nnU-Net": D(2026, 12, 2),
-}
-# Hardware platforms with a published case, and the date of the first one (Ascend lives on the ascend branch).
-PLATFORMS = [("NVIDIA GPU", D(2026, 10, 19)), ("Moore Threads GPU", D(2026, 11, 24)), ("Huawei Ascend NPU", D(2026, 11, 30))]
-
-assert set(ADDED) == {p[0] for p in PROJECTS}, "ADDED must cover exactly PROJECTS"
 
 N = len(PROJECTS)
 DOMS_USED = [k for k in DOMAINS if any(p[1] == k for p in PROJECTS)]
@@ -96,157 +79,12 @@ def text_w(s, size=14.0):
     return w * size
 
 
-# Stacking order of the domain bands, bottom to top, and their colours. The order matters: adjacent pairs pass
-# the dataviz palette validator (CVD and normal-vision separation). A new domain goes on top; re-run the validator.
-STACK = ["mllm", "img", "llm", "vid", "emb", "sci", "3d", "cv"]
+# Domain colours: adjacent pairs in the order below pass the dataviz palette validator (CVD and normal-vision
+# separation); the old colours were fully saturated, with near-black for 3D reconstruction.
 PALETTE = {"mllm": "#62bb78", "img": "#c06240", "llm": "#467cc0", "vid": "#deaf56",
            "emb": "#7b62b8", "sci": "#e695b4", "3d": "#9c4246", "cv": "#4cb3d4"}
 for _k, _c in PALETTE.items():
     DOMAINS[_k] = (_c, *DOMAINS[_k][1:])
-
-
-# ───────────────────────────── growth: projects + domains + platforms ─────────────────────────────
-def growth(RAMP=2.4, R_END=7):
-    PAD = 36
-    X0, X1 = 88, W - PAD - 190
-    d0, d1 = min(ADDED.values()), max(ADDED.values()) + dt.timedelta(days=2)
-    span = (d1 - d0).days
-    sx = lambda d: X0 + (d - d0).days / span * (X1 - X0)
-    sxf = lambda t: X0 + t / span * (X1 - X0)  # t in days since d0
-    CT, CB = 196, 466
-    ymax = math.ceil((N + 6) / 10) * 10
-    sy = lambda v: CB - v / ymax * (CB - CT)
-    doms = [k for k in STACK if k in DOMS_USED] + [k for k in DOMS_USED if k not in STACK]
-    dates = sorted(set(ADDED.values()))
-    ts = [(d - d0).days for d in dates]
-    # each date's step is an S-curve over a window centred on it; windows never overlap, and every boundary
-    # uses the same windows, so the bands never cross
-    half = []
-    for j, t in enumerate(ts):
-        gaps = [RAMP / 2]
-        if j:
-            gaps.append((t - ts[j - 1]) / 2)
-        if j + 1 < len(ts):
-            gaps.append((ts[j + 1] - t) / 2)
-        gaps.append(span - t)
-        half.append(min(gaps))
-    cnt = {k: [sum(1 for p in PROJECTS if p[1] == k and ADDED[p[0]] <= d) for d in dates] for k in doms}
-    cum, run = [], [0] * len(dates)
-    for k in doms:
-        cum.append(run)
-        run = [r + c for r, c in zip(run, cnt[k])]
-    cum.append(run)  # cum[i] = lower boundary of band i, cum[i + 1] its upper boundary
-
-    def segs(vals, j0):
-        """Boundary from date j0 to the right edge, as (kind, points) pieces in screen space."""
-        out = []
-        x = sxf(ts[j0] - half[j0]) if j0 else X0
-        y = sy(vals[j0 - 1] if j0 else vals[0])
-        start = (x, y)
-        for j in range(max(j0, 1), len(ts)):
-            if vals[j] == vals[j - 1]:
-                continue
-            xa, xm, xb = sxf(ts[j] - half[j]), sxf(ts[j]), sxf(ts[j] + half[j])
-            ya, yb = sy(vals[j - 1]), sy(vals[j])
-            out.append(("L", [(xa, ya)]))
-            out.append(("C", [(xm, ya), (xm, yb), (xb, yb)]))
-        out.append(("L", [(X1, sy(vals[-1]))]))
-        return start, out
-
-    def d_fwd(start, out):
-        s = ""
-        for kind, pts in out:
-            s += kind + " ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
-        return s
-
-    def d_rev(start, out):
-        # walk the same pieces backwards, ending at `start`
-        nodes = [start] + [pts[-1] for _k, pts in out]
-        s = ""
-        for i in range(len(out) - 1, -1, -1):
-            kind, pts = out[i]
-            prev = nodes[i]
-            if kind == "L":
-                s += f"L{prev[0]:.1f} {prev[1]:.1f}"
-            else:
-                (c1, c2, _e) = pts
-                s += f"C{c2[0]:.1f} {c2[1]:.1f} {c1[0]:.1f} {c1[1]:.1f} {prev[0]:.1f} {prev[1]:.1f}"
-        return s
-
-    H = CB + 52
-    o = []
-    a = o.append
-    title = "Projects, Research Domains and Hardware Platforms supported by RBA"
-    tsize = 26 if text_w(title, 26) < W - 2 * PAD else 23
-    a(f'<text x="{PAD}" y="56" class="title" style="font-size:{tsize}px">{title}</text>')
-    a(f'<text x="{PAD}" y="84" class="sub">Growth since the open-source release on {d0:%b %-d} · as of {max(ADDED.values()):%b %-d, %Y}</text>')
-    # grid and y axis
-    for v in range(0, ymax + 1, 10):
-        a(f'<line x1="{X0}" y1="{sy(v):.1f}" x2="{X1}" y2="{sy(v):.1f}" stroke="{GRID}"/>')
-        a(f'<text x="{X0 - 12}" y="{sy(v) + 4:.1f}" class="tick" text-anchor="end">{v}</text>')
-    yc = (CT + CB) / 2
-    a(f'<text x="{PAD + 6}" y="{yc:.1f}" class="axis" text-anchor="middle" transform="rotate(-90 {PAD + 6} {yc:.1f})"># of Projects</text>')
-    # bands, clipped so the far end of the stack has a rounded top corner
-    top_start, top_segs = segs(cum[-1], 0)
-    tx, ty = X1, sy(cum[-1][-1])
-    clip_top = d_fwd(top_start, top_segs).rsplit("L", 1)[0]
-    clip = (f"M{X0} {CB}L{X0} {top_start[1]:.1f}" + clip_top
-            + f"L{tx - R_END} {ty:.1f}Q{tx} {ty:.1f} {tx} {ty + R_END:.1f}L{tx} {CB}Z")
-    defs = f'<clipPath id="stack"><path d="{clip}"/></clipPath>'
-    a('<g clip-path="url(#stack)">')
-    ends = []
-    for i, k in enumerate(doms):
-        lo, hi = cum[i], cum[i + 1]
-        j0 = next(j for j in range(len(dates)) if hi[j] > lo[j])
-        s_hi, p_hi = segs(hi, j0)
-        s_lo, p_lo = segs(lo, j0)
-        d = f"M{s_hi[0]:.1f} {s_hi[1]:.1f}" + d_fwd(s_hi, p_hi) + f"L{X1} {sy(lo[-1]):.1f}" + d_rev(s_lo, p_lo) + "Z"
-        a(f'<path d="{d}" fill="{DOMAINS[k][0]}" stroke="{SURFACE}" stroke-width="2" stroke-linejoin="round"/>')
-        ends.append([k, (sy(hi[-1]) + sy(lo[-1])) / 2])
-    a('</g>')
-    a(f'<line x1="{X0}" y1="{CB}" x2="{X1}" y2="{CB}" stroke="{GRAY_BAR}" stroke-width="1.5" stroke-linecap="round"/>')
-    # right-hand labels, pushed apart where bands are thin
-    GAP = 19
-    ends.sort(key=lambda e: e[1])
-    for j in range(1, len(ends)):
-        ends[j][1] = max(ends[j][1], ends[j - 1][1] + GAP)
-    over = ends[-1][1] - (CB - 8)
-    if over > 0:
-        for e in ends:
-            e[1] -= over
-        for j in range(len(ends) - 2, -1, -1):
-            ends[j][1] = min(ends[j][1], ends[j + 1][1] - GAP)
-    total = {k: cnt[k][-1] for k in doms}
-    LX = X1 + 16
-    a(f'<text x="{LX}" y="{ends[0][1] - 26:.1f}" class="axis">Research Domain Band</text>')
-    for k, y in ends:
-        a(f'<rect x="{LX}" y="{y - 5:.1f}" width="10" height="10" rx="3" fill="{DOMAINS[k][0]}"/>')
-        a(f'<text x="{LX + 18}" y="{y + 5:.1f}"><tspan class="labb">{total[k]}</tspan><tspan class="lab" dx="7">{DOMAINS[k][1]}</tspan></text>')
-    # hardware platforms: a pin chip above the chart, a dashed line down to the date
-    CY = 146  # chip centre
-    a(f'<text x="{PAD}" y="{CY - 24}" class="axis">Hardware Platform Support</text>')
-    tot = cum[-1]
-    xs = [sx(d) for _lab, d in PLATFORMS]
-    for j, (lab, d) in enumerate(PLATFORMS):
-        x = xs[j]
-        tw = text_w(lab, 13.5)
-        right = x + 10 + tw + 12 < min(W - PAD, xs[j + 1] - 14 if j + 1 < len(xs) else W)
-        rx0, rx1 = (x - 13, x + 10 + tw + 13) if right else (x - 10 - tw - 13, x + 13)
-        vtop = max(v for dd, v in zip(dates, tot) if dd <= d)  # stack height on that date
-        ytop = sy(vtop)
-        a(f'<line x1="{x:.1f}" y1="{CY + 12}" x2="{x:.1f}" y2="{ytop - 4:.1f}" stroke="{MUTED}" stroke-width="1.3" stroke-dasharray="1 4" stroke-linecap="round"/>')
-        if x > X0 + 1:
-            a(f'<line x1="{x:.1f}" y1="{ytop + 4:.1f}" x2="{x:.1f}" y2="{CB - 3}" stroke="{SURFACE}" stroke-opacity=".9" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>')
-        a(f'<rect x="{rx0:.1f}" y="{CY - 12}" width="{rx1 - rx0:.1f}" height="24" rx="12" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.2"/>')
-        a(f'<circle cx="{x:.1f}" cy="{CY}" r="4" fill="{INK2}"/>')
-        a(f'<text x="{x + 10 if right else x - 10:.1f}" y="{CY + 4.5}" class="chip" text-anchor="{"start" if right else "end"}">{lab}</text>')
-    ticks = [d0] + [d0 + dt.timedelta(days=i) for i in range(5, span + 1) if (d0 + dt.timedelta(days=i)).day in (1, 15)]
-    for d in ticks:
-        a(f'<text x="{sx(d):.1f}" y="{CB + 24}" class="tick" text-anchor="middle">{d:%b %-d}</text>')
-    desc = (f"{N} projects as of {max(ADDED.values()):%b %-d}, stacked by domain: "
-            + ", ".join(f"{DOMAINS[k][1]} {total[k]}" for k in doms)
-            + ". Hardware platforms: " + ", ".join(f"{lab} from {d:%b %-d}" for lab, d in PLATFORMS))
-    return svg(H, title, desc, o, defs)
 
 
 # ───────────────────────────── shared by the two pagers ─────────────────────────────
@@ -427,8 +265,96 @@ def domain_pages(HOLD=4.0, MOVE=0.7):
     return svg(H, "Speedup over each project's own baseline, by domain", desc, o, defs)
 
 
+# ───────────────────────────── gallery: one clickable card per repository ─────────────────────────────
+# name in PROJECTS → (card title, repository URL, contributor handle or "", one-line workload)
+REPOS = {
+    "Motus": ("Faster-Motus", "https://github.com/AI4AI-for-Anything/Faster-Motus", "", "RoboTwin 2.0 fine-tuning"),
+    "G-STAR": ("G-STAR", "https://github.com/DAGroup-PKU/G-STAR", "", "Text-to-image · merged upstream"),
+    "RAE": ("Faster-RAE", "https://github.com/AI4AI-for-Anything/Faster-RAE", "", "Stage-1 decoder + GAN training"),
+    "Wan2.2-VSA": ("Faster-Wan22-VSA-MUSA", "https://github.com/JoeyXuquant11/Faster-Wan22-VSA-MUSA", "JoeyXuquant11", "Wan2.2-TI2V-5B + VSA fine-tuning"),
+    "SANA-WM": ("Faster-SANA-WM-MUSA", "https://github.com/JoeyXuquant11/Faster-SANA-WM-MUSA", "JoeyXuquant11", "SANA-WM Stage-1 training"),
+    "RoboTwin": ("Faster-RoboTwin", "https://github.com/AI4AI-for-Anything/Faster-RoboTwin", "", "π0.5 policy evaluation"),
+    "PIDG (module)": ("PIDG", "https://github.com/HaoqinHong/Physics-Informed-Deformable-Gaussian-Splatting-ResearchBoost", "HaoqinHong", "Optical-flow module group"),
+    "FastWAM": ("Faster-FastWAM", "https://github.com/AI4AI-for-Anything/Faster-FastWAM", "", "FastWAM-LIBERO training"),
+    "RF-DETR-Seg": ("Faster-RF-DETR-Seg", "https://github.com/moonight3547/Faster-RF-DETR-Seg-RBA", "moonight3547", "Instance-mask training on COCO"),
+    "CoTracker3": ("Faster-CoTracker3", "https://github.com/moonight3547/Faster-CoTracker3-RBA", "moonight3547", "Point-tracking training on Kubric"),
+    "LLaVA-OneVision-2": ("LLaVA-OneVision-2", "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2#training-acceleration", "GONGSHUKAI", "4B SFT · merged upstream"),
+    "OpenWAM": ("OpenWAM", "https://github.com/OpenWAM-Official/OpenWAM#training-acceleration", "GONGSHUKAI", "OpenWAM-α SFT · merged upstream"),
+    "MetaQuery": ("Faster-MetaQuery", "https://github.com/RuiyangSi/Faster-MetaQuery", "RuiyangSi", "Text-to-image pretraining"),
+    "LLaVA": ("Faster-LLaVA", "https://github.com/AI4AI-for-Anything/Faster-LLaVA", "", "LLaVA-1.5-7B stage-2 fine-tuning"),
+    "ProteinMPNN": ("Faster-ProteinMPNN", "https://github.com/micky-li-hd/Faster-ProteinMPNN", "micky-li-hd", "ProteinMPNN training"),
+    "VGGT": ("Faster-VGGT", "https://github.com/SuperFCR/Faster-VGGT", "SuperFCR", "VGGT-1B fine-tuning"),
+    "YOCO": ("Faster-YOCO", "https://github.com/AI4AI-for-Anything/Faster-YOCO", "", "YOCO-3B pretraining"),
+    "Self-Forcing": ("Faster-SelfForcing", "https://github.com/AI4AI-for-Anything/Faster-SelfForcing", "", "Self-Forcing video DMD training"),
+    "R3": ("Faster-R3", "https://github.com/AI4AI-for-Anything/Faster-R3", "", "BAGEL 7B-MoT Tree-RL"),
+    "MiniMax-H3": ("Faster-MiniMax-H3", "https://github.com/2018cx/Faster-MiniMax-H3", "2018cx", "MiniMax-H3 LoRA fine-tuning"),
+    "BAGEL": ("Faster-BAGEL", "https://github.com/AI4AI-for-Anything/Faster-BAGEL", "", "BAGEL 7B-MoT SFT"),
+    "DMD2": ("Faster-DMD", "https://github.com/AI4AI-for-Anything/Faster-DMD", "", "One-step SD1.5 distillation"),
+    "State": ("Faster-State", "https://github.com/YHDGD5/Faster-State", "YHDGD5", "State training on Tahoe-100M"),
+    "LLM2Vec": ("Faster-LLM2Vec", "https://github.com/AI4AI-for-Anything/Faster-LLM2Vec", "Bool1020", "Mistral-7B LoRA · MNTP / SimCSE"),
+    "JiT": ("Faster-JiT", "https://github.com/AI4AI-for-Anything/Faster-JiT", "", "JiT-B/16 ImageNet 256 training"),
+    "Protenix": ("Faster-Protenix", "https://github.com/micky-li-hd/Faster-Protenix", "micky-li-hd", "Protenix 2.0 training"),
+    "nnU-Net": ("Faster-nnUNet", "https://github.com/cai114514/Faster-nnUNet", "cai114514", "3D medical segmentation training"),
+    "SuperMimic": ("Faster-SuperMimic", "https://github.com/hwbhwbhwb/Faster-SuperMimic", "hwbhwbhwb", "World-model + BPTT training"),
+    "FermiNet": ("Faster-FermiNet", "https://github.com/sen-ye/faster-ferminet", "sen-ye", "All-electron training · KFAC"),
+    "NanoChat": ("Faster-NanoChat", "https://github.com/AI4AI-for-Anything/Faster-NanoChat", "Bool1020", "NanoChat D24 FP8 training"),
+    "3DGS": ("Original 3DGS", "https://github.com/HaoqinHong/Physics-Informed-Deformable-Gaussian-Splatting-ResearchBoost", "HaoqinHong", "Mip-NeRF360 full pipelines"),
+}
+assert set(REPOS) == {p[0] for p in PROJECTS}, "REPOS must cover exactly PROJECTS"
+slug = lambda name: re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+CW, CH = 400, 184  # card viewBox; shown three to a row in the README (width="32.5%")
+
+
+def card(proj):
+    name, dom, _sp, label, est, valid = proj
+    title, url, handle, work = REPOS[name]
+    color, short_dom = DOMAINS[dom][0], short(dom)
+    P = 24
+    css = (f"text{{font-family:{FONT}}}.d{{font-size:18px;font-weight:600;fill:{MUTED}}}"
+           f".h{{font-size:17px;fill:{MUTED}}}.t{{font-weight:700;fill:{INK}}}.w{{font-size:18.5px;fill:{INK2}}}"
+           f".s{{font-size:31px;font-weight:800;fill:{INK};font-variant-numeric:tabular-nums}}"
+           f".c{{font-size:16px;font-weight:600}}.a{{font-size:20px;fill:{MUTED}}}")
+    o = [f'<rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="16" fill="{SURFACE}" stroke="{BORDER}" stroke-width="2"/>']
+    a = o.append
+    # domain, and the contributor for community cases
+    a(f'<circle cx="{P + 6}" cy="33" r="6" fill="{color}"/>')
+    a(f'<text x="{P + 20}" y="39" class="d">{esc(short_dom)}</text>')
+    if handle:
+        # people icon at the right edge, handle to its left, so no text measuring is needed
+        a(f'<g transform="translate({CW - P - 19} 33) scale(1.4)">{people(0, 0, MUTED)}</g>')
+        a(f'<text x="{CW - P - 26}" y="39" class="h" text-anchor="end">@{esc(handle)}</text>')
+    # title (shrunk to fit), with an arrow that says the card opens the repository
+    room = CW - 2 * P - 30
+    tsize = min(28.0, room / max(text_w(title, 1.0) * 1.08, 1e-6))
+    a(f'<text x="{P}" y="82" class="t" style="font-size:{tsize:.1f}px">{esc(title)}</text>')
+    a(f'<text x="{CW - P}" y="80" class="a" text-anchor="end">↗</text>')
+    a(f'<text x="{P}" y="112" class="w">{esc(work)}</text>')
+    # speedup and how it was validated
+    a(f'<text x="{P}" y="{CH - 26}" class="s">{"≈" if est else ""}{label}</text>')
+    bg, line, fg = CHIP[valid]
+    cw = text_w(VALID[valid], 16) * 1.04 + 26
+    a(f'<rect x="{CW - P - cw:.1f}" y="{CH - 52}" width="{cw:.1f}" height="30" rx="15" fill="{bg}" stroke="{line}" stroke-width="1.5"/>')
+    a(f'<text x="{CW - P - cw / 2:.1f}" y="{CH - 31.5}" class="c" fill="{fg}" text-anchor="middle">{VALID[valid]}</text>')
+    alt = f"{title}: {'≈' if est else ''}{label} on {work}, {VALID[valid].lower()} validation"
+    return "\n".join([
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CW}" height="{CH}" viewBox="0 0 {CW} {CH}" role="img" aria-label="{esc(alt)}">',
+        f'<defs><style>{css}</style></defs>', *o, '</svg>', '']), url, alt
+
+
+def gallery_block(prefix="", SHOW=9):
+    """README snippet: the first SHOW cards by speedup, then the rest behind one click."""
+    cards = []
+    for p in PROJECTS:  # PROJECTS is already sorted by speedup
+        _s, url, alt = card(p)
+        cards.append(f'<a href="{url}"><img src="{prefix}proposals/figures/gallery/{slug(p[0])}.svg" width="32.5%" alt="{esc(alt)}"></a>')
+    rest = len(cards) - SHOW
+    return ('<p align="center">\n' + "\n".join(cards[:SHOW]) + "\n</p>\n\n"
+            f"<details>\n<summary><strong>{rest} more repositories</strong> · {len(cards)} in all, by speedup</summary>\n\n"
+            '<p align="center">\n' + "\n".join(cards[SHOW:]) + "\n</p>\n\n</details>")
+
+
 OUT = {
-    "growth.svg": growth,
     "leaderboard-pages.svg": leaderboard_pages,
     "domain-pages.svg": domain_pages,
 }
@@ -438,3 +364,10 @@ if __name__ == "__main__":
         s = fn()
         (HERE / "figures" / f).write_text(s, encoding="utf-8")
         print(f, re.search(r'height="(\d+)"', s).group(1), "px tall")
+    gdir = HERE / "figures" / "gallery"
+    gdir.mkdir(exist_ok=True)
+    for old in gdir.glob("*.svg"):
+        old.unlink()
+    for p in PROJECTS:
+        (gdir / f"{slug(p[0])}.svg").write_text(card(p)[0], encoding="utf-8")
+    print(len(PROJECTS), "gallery cards")

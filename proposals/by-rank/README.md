@@ -75,8 +75,6 @@
 
 ## Results
 
-<a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/growth.svg" alt="31 projects, 8 research domains and 3 hardware platforms since the Oct 19 release, stacked by domain" width="100%"></a>
-
 <a href="https://ai4ai-for-anything.github.io/#research"><img src="../../proposals/figures/leaderboard-pages.svg" alt="Ranked speedups of all 31 projects, ten at a time, with validation" width="100%"></a>
 
 <details>

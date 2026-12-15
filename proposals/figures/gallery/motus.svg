@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="184" viewBox="0 0 400 184" role="img" aria-label="Faster-Motus: 9.59× on RoboTwin 2.0 fine-tuning, bitwise validation">
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.d{font-size:18px;font-weight:600;fill:#867678}.h{font-size:17px;fill:#867678}.t{font-weight:700;fill:#241B1C}.w{font-size:18.5px;fill:#4E4244}.s{font-size:31px;font-weight:800;fill:#241B1C;font-variant-numeric:tabular-nums}.c{font-size:16px;font-weight:600}.a{font-size:20px;fill:#867678}</style></defs>
+<rect x="1" y="1" width="398" height="182" rx="16" fill="#FFFFFF" stroke="#EEE4E4" stroke-width="2"/>
+<circle cx="30" cy="33" r="6" fill="#7b62b8"/>
+<text x="44" y="39" class="d">Embodied AI</text>
+<text x="24" y="82" class="t" style="font-size:28.0px">Faster-Motus</text>
+<text x="376" y="80" class="a" text-anchor="end">↗</text>
+<text x="24" y="112" class="w">RoboTwin 2.0 fine-tuning</text>
+<text x="24" y="158" class="s">9.59×</text>
+<rect x="291.4" y="132" width="84.6" height="30" rx="15" fill="#FBEAEA" stroke="#E7C2C2" stroke-width="1.5"/>
+<text x="333.7" y="152.5" class="c" fill="#8C0000" text-anchor="middle">Bitwise</text>
+</svg>
